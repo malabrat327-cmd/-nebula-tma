@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>NEBULA</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
@@ -33,12 +33,13 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
       background: #02040a;
       color: var(--text-main);
       font-family: 'Rajdhani', sans-serif;
       overflow: hidden;
-      height: 100vh;
+      height: 100dvh;
+      max-height: 100dvh;
       width: 100vw;
       display: flex;
       justify-content: center;
@@ -50,6 +51,7 @@
       width: 100%;
       max-width: 460px;
       height: 100%;
+      max-height: 100dvh;
       overflow: hidden;
       background:
         radial-gradient(circle at 52% 24%, rgba(0, 210, 255, 0.24) 0%, rgba(184, 41, 255, 0.16) 36%, rgba(3, 6, 18, 0.96) 78%),
@@ -84,7 +86,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 9px 11px 11px;
+      padding: max(8px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom));
       pointer-events: none;
     }
 
@@ -107,21 +109,22 @@
       align-items: center;
       justify-content: space-between;
       gap: 5px;
+      flex-shrink: 0;
     }
 
     .profile-pill {
       display: flex;
       align-items: center;
-      gap: 7px;
-      padding: 4px 8px 4px 5px;
+      gap: 6px;
+      padding: 4px 7px 4px 5px;
       flex: 1.2;
       min-width: 0;
       cursor: pointer;
     }
 
     .avatar-ring {
-      width: 38px;
-      height: 38px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       border: 2px solid var(--cyan);
       box-shadow: 0 0 12px var(--cyan), inset 0 0 8px rgba(184, 41, 255, 0.6);
@@ -135,7 +138,7 @@
     .profile-info { display: flex; flex-direction: column; min-width: 0; width: 100%; }
     .username {
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -147,7 +150,7 @@
 
     .xp-bar {
       flex: 1;
-      height: 6px;
+      height: 5px;
       background: rgba(255, 255, 255, 0.14);
       border-radius: 3px;
       overflow: hidden;
@@ -165,22 +168,22 @@
     .currency-pill {
       display: flex;
       align-items: center;
-      gap: 5px;
-      padding: 5px 7px;
+      gap: 4px;
+      padding: 5px 6px;
       font-family: 'Orbitron', sans-serif;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
     }
 
     .plus-btn {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       border-radius: 4px;
       border: 1px solid rgba(150, 245, 255, 0.7);
       background: linear-gradient(180deg, #29b6f6 0%, #0277bd 100%);
       color: #fff;
       font-weight: 900;
-      font-size: 13px;
+      font-size: 12px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -189,8 +192,8 @@
     }
 
     .settings-btn {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border: 1px solid rgba(0, 240, 255, 0.55);
       background: var(--bg-panel);
       border-radius: 8px;
@@ -208,27 +211,28 @@
       flex-direction: column;
       justify-content: space-between;
       flex: 1;
-      padding-top: 7px;
+      min-height: 0;
+      padding-top: 6px;
       overflow: hidden;
     }
 
     .screen.active { display: flex; }
 
-    .sub-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .sub-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-shrink: 0; }
 
     .event-card {
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 10px;
+      padding: 5px 9px;
       border-color: rgba(184, 41, 255, 0.75);
       box-shadow: 0 0 18px rgba(184, 41, 255, 0.35), inset 0 0 10px rgba(184, 41, 255, 0.2);
       cursor: pointer;
     }
 
     .vortex-icon {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       background: radial-gradient(circle at 50% 50%, #fff 0%, #00f0ff 28%, #b829ff 62%, #24084d 100%);
       animation: spin 3.2s linear infinite;
@@ -242,32 +246,32 @@
     .rank-card {
       display: flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 10px;
+      gap: 6px;
+      padding: 5px 9px;
       border-color: rgba(255, 190, 46, 0.7);
       box-shadow: 0 0 15px rgba(255, 190, 46, 0.25);
       cursor: pointer;
     }
 
-    .rank-text { font-size: 11px; line-height: 1.15; color: var(--text-muted); }
+    .rank-text { font-size: 10.5px; line-height: 1.15; color: var(--text-muted); }
     .rank-text strong {
       display: block;
       font-family: 'Orbitron', sans-serif;
-      font-size: 14px;
+      font-size: 13px;
       color: var(--gold);
       text-shadow: 0 0 8px rgba(255, 190, 46, 0.5);
     }
 
-    .mid-zone { position: relative; flex: 1; display: flex; align-items: center; pointer-events: none; }
-    .side-menu { display: flex; flex-direction: column; gap: 10px; z-index: 6; pointer-events: auto; }
+    .mid-zone { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; pointer-events: none; }
+    .side-menu { display: flex; flex-direction: column; gap: 8px; z-index: 6; pointer-events: auto; }
 
     .side-btn {
       position: relative;
-      width: 104px;
-      padding: 7px 8px;
+      width: 102px;
+      padding: 6px 8px;
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       cursor: pointer;
       transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
@@ -297,37 +301,38 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 6px;
       z-index: 6;
+      flex-shrink: 0;
     }
 
     .income-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 14px;
+      padding: 3px 13px;
       border-radius: 20px;
       background: linear-gradient(90deg, rgba(10, 20, 48, 0.92), rgba(22, 36, 78, 0.92));
       border: 1px solid rgba(0, 240, 255, 0.65);
       box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
       font-family: 'Orbitron', sans-serif;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--gold);
     }
 
-    .mine-row { width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; position: relative; }
+    .mine-row { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; position: relative; }
 
     .mine-btn {
       flex: 1;
-      max-width: 245px;
-      height: 60px;
+      max-width: 235px;
+      height: 54px;
       border: none;
       cursor: pointer;
       position: relative;
       background: linear-gradient(180deg, #fff099 0%, #ffb700 45%, #c45800 100%);
-      clip-path: polygon(20px 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 20px 100%, 0 50%);
+      clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0 50%);
       box-shadow: 0 0 28px rgba(255, 166, 0, 0.72), 0 0 10px rgba(0, 240, 255, 0.35);
       display: flex;
       align-items: center;
@@ -340,7 +345,7 @@
       position: absolute;
       inset: 3px;
       background: linear-gradient(180deg, #7a4200 0%, #3b1c00 70%, #241000 100%);
-      clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0 50%);
+      clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%);
       z-index: 1;
     }
 
@@ -349,11 +354,11 @@
       z-index: 2;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       font-family: 'Orbitron', sans-serif;
-      font-size: 25px;
+      font-size: 23px;
       font-weight: 900;
-      letter-spacing: 2.5px;
+      letter-spacing: 2px;
       color: #ffe37d;
       text-shadow: 0 0 12px rgba(255, 180, 0, 0.9), 0 2px 4px #000;
     }
@@ -361,8 +366,8 @@
     .mine-btn:active { transform: scale(0.94); filter: brightness(1.22); }
 
     .chest-box {
-      width: 84px;
-      padding: 5px;
+      width: 82px;
+      padding: 4px 5px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -373,7 +378,7 @@
     }
 
     .chest-label { font-size: 9px; color: var(--text-muted); line-height: 1.1; }
-    .chest-timer { font-size: 11px; font-weight: 700; color: var(--gold); }
+    .chest-timer { font-size: 10.5px; font-weight: 700; color: var(--gold); }
 
     .floating-num {
       position: absolute;
@@ -387,17 +392,24 @@
       animation: floatUp 0.9s ease-out forwards;
     }
 
-    .bottom-nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding-top: 3px; z-index: 6; }
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding-top: 2px;
+      z-index: 6;
+      flex-shrink: 0;
+    }
 
     .nav-item {
-      background: linear-gradient(180deg, rgba(11, 23, 56, 0.92), rgba(5, 11, 28, 0.96));
-      border: 1px solid rgba(0, 240, 255, 0.35);
+      background: linear-gradient(180deg, rgba(11, 23, 56, 0.94), rgba(5, 11, 28, 0.98));
+      border: 1px solid rgba(0, 240, 255, 0.4);
       border-radius: 10px;
-      padding: 7px 4px;
+      padding: 6px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       cursor: pointer;
       color: var(--text-muted);
       transition: all 0.2s ease;
@@ -410,9 +422,9 @@
       box-shadow: 0 0 16px rgba(0, 240, 255, 0.4);
     }
 
-    .nav-item span { font-size: 12px; font-weight: 700; }
+    .nav-item span { font-size: 11.5px; font-weight: 700; }
 
-    .screen-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .screen-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; flex-shrink: 0; }
     .back-btn {
       width: 34px;
       height: 34px;
@@ -428,7 +440,7 @@
     .screen-title-block { text-align: center; flex: 1; }
     .screen-title {
       font-family: 'Orbitron', sans-serif;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 900;
       letter-spacing: 1.5px;
       color: #fff;
@@ -436,12 +448,12 @@
     }
     .screen-subtitle { font-size: 12px; color: var(--text-muted); }
 
-    .scroll-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 2px; }
+    .scroll-list { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 2px; }
 
-    .upgrade-card { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; gap: 10px; }
+    .upgrade-card { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; gap: 10px; flex-shrink: 0; }
     .card-icon-box {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 10px;
       background: radial-gradient(circle at 35% 30%, rgba(0, 240, 255, 0.3), rgba(8, 16, 40, 0.95));
       border: 1px solid rgba(0, 240, 255, 0.45);
@@ -458,7 +470,7 @@
     .card-desc { font-size: 12px; color: var(--text-muted); }
 
     .action-btn {
-      min-width: 88px;
+      min-width: 86px;
       padding: 6px 10px;
       border-radius: 8px;
       border: 1px solid rgba(205, 105, 255, 0.9);
@@ -476,7 +488,7 @@
     .action-btn .price { font-family: 'Orbitron', sans-serif; font-size: 11px; font-weight: 700; color: #ffe270; }
     .action-btn .btn-lbl { font-size: 12px; font-weight: 700; }
 
-    .boost-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+    .boost-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; flex-shrink: 0; }
     .boost-card { padding: 7px 6px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
     .boost-mult {
       font-family: 'Orbitron', sans-serif;
@@ -497,11 +509,11 @@
       cursor: pointer;
     }
 
-    .explore-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
-    .planet-orbit-box { position: relative; width: 245px; height: 210px; display: flex; align-items: center; justify-content: center; }
+    .explore-stage { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+    .planet-orbit-box { position: relative; width: 225px; height: 185px; display: flex; align-items: center; justify-content: center; }
     .planet-sphere {
-      width: 122px;
-      height: 122px;
+      width: 110px;
+      height: 110px;
       border-radius: 50%;
       background: radial-gradient(circle at 28% 25%, #ffd27d 0%, #ff6a3d 25%, #b829ff 58%, #1d0a42 86%, #060312 100%);
       box-shadow: 0 0 36px rgba(184, 41, 255, 0.7), inset -14px -14px 28px rgba(0, 0, 0, 0.85);
@@ -509,8 +521,8 @@
     }
     .planet-ring {
       position: absolute;
-      width: 212px;
-      height: 54px;
+      width: 196px;
+      height: 48px;
       border-radius: 50%;
       border: 3px solid rgba(0, 240, 255, 0.65);
       box-shadow: 0 0 16px var(--cyan), inset 0 0 12px var(--purple);
@@ -519,31 +531,31 @@
     }
     .satellite-planet {
       position: absolute;
-      width: 42px;
-      height: 42px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 25%, #4d79b8, #101830 80%);
       border: 1px solid rgba(0, 240, 255, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
+      font-size: 14px;
       box-shadow: 0 0 12px rgba(0, 240, 255, 0.25);
     }
-    .planet-info-card { padding: 9px 16px; text-align: center; margin-top: -10px; z-index: 3; width: 86%; }
+    .planet-info-card { padding: 8px 14px; text-align: center; margin-top: -8px; z-index: 3; width: 88%; }
     .planet-info-card h3 { font-family: 'Orbitron', sans-serif; font-size: 15px; }
     .planet-info-card p { font-size: 13px; color: var(--gold); font-weight: 700; }
 
     .expedition-btn {
-      margin-top: 10px;
+      margin-top: 8px;
       width: 88%;
-      padding: 11px;
+      padding: 10px;
       border-radius: 12px;
       border: 1px solid var(--cyan);
       background: linear-gradient(90deg, #7b1fa2 0%, #1e88e5 100%);
       color: #fff;
       font-family: 'Orbitron', sans-serif;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 0 20px rgba(30, 136, 229, 0.5);
@@ -553,10 +565,10 @@
       gap: 8px;
     }
 
-    .explore-footer { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; }
-    .explore-stat { flex: 1; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; }
+    .explore-footer { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; flex-shrink: 0; }
+    .explore-stat { flex: 1; padding: 7px 10px; display: flex; align-items: center; justify-content: space-between; }
 
-    .tabs-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+    .tabs-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; flex-shrink: 0; }
     .tab-btn {
       padding: 7px 4px;
       border-radius: 8px;
@@ -590,14 +602,15 @@
     .go-btn.done { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.2); color: var(--success); }
 
     .bonus-banner {
-      margin-top: 8px;
-      padding: 9px 12px;
+      margin-top: 6px;
+      padding: 8px 10px;
       border-color: rgba(255, 190, 46, 0.7);
       background: linear-gradient(90deg, rgba(92, 24, 154, 0.88), rgba(18, 32, 74, 0.92));
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-shrink: 0;
     }
 
     .modal-backdrop {
@@ -669,7 +682,7 @@
     <div class="top-bar">
       <div class="cyber-box profile-pill" onclick="openWalletModal()">
         <div class="avatar-ring">
-          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
             <circle cx="16" cy="14" r="9" fill="#183266" stroke="#00f0ff" stroke-width="2"/>
             <path d="M10 13c0-3.5 3-6 6-6s6 2.5 6 6v2c0 3-2.5 5-6 5s-6-2-6-5v-2z" fill="#0d1b3e" stroke="#70f5ff" stroke-width="1.5"/>
             <path d="M12 12.5c1.5-1 6.5-1 8 0" stroke="#b829ff" stroke-width="1.8" stroke-linecap="round"/>
@@ -686,7 +699,7 @@
       </div>
 
       <div class="cyber-box currency-pill">
-        <svg width="16" height="16" viewBox="0 0 24 24">
+        <svg width="15" height="15" viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="10.5" fill="url(#goldGrad)" stroke="#fff2a6" stroke-width="1.5"/>
           <defs>
             <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
@@ -702,7 +715,7 @@
       </div>
 
       <div class="cyber-box currency-pill">
-        <svg width="15" height="15" viewBox="0 0 24 24">
+        <svg width="14" height="14" viewBox="0 0 24 24">
           <polygon points="12,1.5 21,8.5 12,22.5 3,8.5" fill="#b829ff" stroke="#f0c4ff" stroke-width="1.4"/>
           <polygon points="12,1.5 16.5,8.5 12,22.5 7.5,8.5" fill="#e07cff" opacity="0.65"/>
         </svg>
@@ -711,7 +724,7 @@
       </div>
 
       <button class="settings-btn" onclick="openSettings()" aria-label="Settings">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="12" cy="12" r="3"/>
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
         </svg>
@@ -729,7 +742,7 @@
         </div>
 
         <div class="cyber-box rank-card" onclick="showToast(t('topToast'))">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="url(#goldGrad)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="url(#goldGrad)">
             <path d="M6 2h12v6a6 6 0 0 1-12 0V2zm-4 2h3v3a3 3 0 0 1-3-3zm17 0h3a3 3 0 0 1-3 3V4zm-8 10h2v4h4v2H7v-2h4v-4z"/>
           </svg>
           <div class="rank-text">
@@ -743,7 +756,7 @@
         <div class="side-menu">
           <div class="cyber-box side-btn" onclick="openDailyModal()">
             <span class="badge-dot" id="dailyBadge">!</span>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
               <rect x="3" y="8" width="18" height="13" rx="2" fill="rgba(0,240,255,0.18)" stroke="#00f0ff" stroke-width="2"/>
               <path d="M12 8v13M3 12h18" stroke="#00f0ff" stroke-width="2"/>
               <path d="M12 8c-2-3-6-3-6 0s4 0 6 0zm0 0c2-3 6-3 6 0s-4 0-6 0z" stroke="#ffbe2e" stroke-width="1.8"/>
@@ -753,7 +766,7 @@
 
           <div class="cyber-box side-btn" onclick="openScreen('missions')">
             <span class="badge-dot" id="missionsBadge">3</span>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
               <rect x="4" y="3" width="16" height="18" rx="2" fill="rgba(0,240,255,0.15)" stroke="#00f0ff" stroke-width="2"/>
               <path d="M8 9l2 2 4-4M8 15h8" stroke="#00f0ff" stroke-width="2" stroke-linecap="round"/>
             </svg>
@@ -761,7 +774,7 @@
           </div>
 
           <div class="cyber-box side-btn" onclick="openWalletModal()">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
               <rect x="2" y="6" width="20" height="13" rx="2.5" fill="rgba(0,240,255,0.15)" stroke="#00f0ff" stroke-width="2"/>
               <circle cx="17" cy="12.5" r="2" fill="#ffbe2e"/>
             </svg>
@@ -772,14 +785,14 @@
 
       <div class="mine-controls">
         <div class="income-pill">
-          <svg width="15" height="15" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="url(#goldGrad)"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="url(#goldGrad)"/></svg>
           <span>+<span id="incomePerHour">156</span> NEB / <span data-i18n="hourShort">ч</span></span>
         </div>
 
         <div class="mine-row">
           <button class="mine-btn" id="mineBtn" onclick="handleManualMine(event)">
             <div class="mine-btn-content">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                 <path d="M4 20L16.5 7.5" stroke="#ffe680" stroke-width="2.6" stroke-linecap="round"/>
                 <path d="M9 4.5c4.5-1.5 9.5 1 11.5 6l-3.2 1.4c-1.4-3.3-4.6-4.9-7.5-4L9 4.5z" fill="#ffbe2e" stroke="#fff3b0" stroke-width="1.2"/>
               </svg>
@@ -788,7 +801,7 @@
           </button>
 
           <div class="cyber-box chest-box" id="chestBox" onclick="watchRichAdsChest()">
-            <svg width="25" height="25" viewBox="0 0 24 24" fill="none">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
               <rect x="3" y="7" width="18" height="13" rx="2" fill="url(#goldGrad)" stroke="#fff3b0" stroke-width="1.4"/>
               <path d="M3 12h18" stroke="#5c2800" stroke-width="2"/>
               <rect x="10.5" y="10.5" width="3" height="3.5" rx="0.8" fill="#fff7cc"/>
@@ -843,10 +856,10 @@
 
       <div class="explore-stage">
         <div class="planet-orbit-box">
-          <div class="satellite-planet" style="top:10px; left:18px;">🪐</div>
-          <div class="satellite-planet" style="top:14px; right:16px;">🔒</div>
-          <div class="satellite-planet" style="bottom:18px; left:10px;">🔒</div>
-          <div class="satellite-planet" style="bottom:20px; right:12px;">🔒</div>
+          <div class="satellite-planet" style="top:8px; left:16px;">🪐</div>
+          <div class="satellite-planet" style="top:12px; right:14px;">🔒</div>
+          <div class="satellite-planet" style="bottom:14px; left:10px;">🔒</div>
+          <div class="satellite-planet" style="bottom:16px; right:12px;">🔒</div>
           <div class="planet-sphere"></div>
           <div class="planet-ring"></div>
         </div>
@@ -937,21 +950,21 @@
 
     <div class="bottom-nav">
       <div class="nav-item active" data-nav="mine" onclick="openScreen('mine')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M4 20L16.5 7.5M10 5c4-1 8 1 10 5"/>
         </svg>
         <span data-i18n="navMine">Mine</span>
       </div>
 
       <div class="nav-item" data-nav="upgrade" onclick="openScreen('upgrade')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M4 18h16M7 18v-5M12 18V8M17 18V5"/>
         </svg>
         <span data-i18n="navUpgrade">Upgrade</span>
       </div>
 
       <div class="nav-item" data-nav="explore" onclick="openScreen('explore')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="12" cy="12" r="5.5"/>
           <ellipse cx="12" cy="12" rx="10.5" ry="3.8" transform="rotate(-22 12 12)"/>
         </svg>
@@ -959,7 +972,7 @@
       </div>
 
       <div class="nav-item" data-nav="friends" onclick="openScreen('friends')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="9" cy="8" r="3"/>
           <circle cx="16.5" cy="9" r="2.3"/>
           <path d="M3 19c1-3.5 11-3.5 12 0M14 19c.4-2.4 6-2.4 7 0"/>
@@ -1150,7 +1163,7 @@
     claimedMissions: {}
   };
 
-  let state = JSON.parse(localStorage.getItem('nebula_save_v6')) || defaultState;
+  let state = JSON.parse(localStorage.getItem('nebula_save_v7')) || defaultState;
   let currentMissionTab = 'daily';
   let connectedWalletAddress = null;
   let pulseIntensity = 0;
@@ -1166,7 +1179,7 @@
   }
 
   function saveState() {
-    localStorage.setItem('nebula_save_v6', JSON.stringify(state));
+    localStorage.setItem('nebula_save_v7', JSON.stringify(state));
     if (FIREBASE_DB_URL) {
       const cleanUrl = FIREBASE_DB_URL.replace(/\/$/, '');
       fetch(`${cleanUrl}/players/${playerId}.json`, {
@@ -1186,7 +1199,7 @@
         const remote = await res.json();
         if (remote && typeof remote.neb === 'number') {
           state = { ...defaultState, ...remote };
-          localStorage.setItem('nebula_save_v6', JSON.stringify(state));
+          localStorage.setItem('nebula_save_v7', JSON.stringify(state));
           applyTranslations();
           updateHUD();
         }
@@ -1600,17 +1613,25 @@
   const appEl = document.getElementById('app');
   const scene = new THREE.Scene();
 
-  const camera = new THREE.PerspectiveCamera(44, appEl.clientWidth / appEl.clientHeight, 0.1, 200);
+  const camera = new THREE.PerspectiveCamera(44, Math.max(1, appEl.clientWidth) / Math.max(1, appEl.clientHeight), 0.1, 200);
   camera.position.set(0, 2.4, 11.4);
   camera.lookAt(0, 0.2, 0);
 
   const renderer = new THREE.WebGLRenderer({ canvas: canvas3d, antialias: true, alpha: true });
-  renderer.setSize(appEl.clientWidth, appEl.clientHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  function syncViewportSize() {
+    const w = Math.max(1, appEl.clientWidth);
+    const h = Math.max(1, appEl.clientHeight);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+  }
+  syncViewportSize();
 
   const pmremGenerator = new THREE.PMREMGenerator(renderer);
   const envScene = new THREE.Scene();
@@ -1752,13 +1773,8 @@
     );
   }
 
-  window.addEventListener('resize', () => {
-    const w = appEl.clientWidth;
-    const h = appEl.clientHeight;
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    renderer.setSize(w, h);
-  });
+  window.addEventListener('resize', syncViewportSize);
+  window.visualViewport?.addEventListener('resize', syncViewportSize);
 
   const clock = new THREE.Clock();
 
