@@ -13,10 +13,11 @@
   <style>
     :root {
       --cyan: #00f0ff;
+      --blue: #2979ff;
       --purple: #b829ff;
       --gold: #ffbe2e;
       --text-main: #ffffff;
-      --text-muted: #9eb9ec;
+      --text-muted: #a6c2f5;
       --danger: #ff2e55;
       --success: #00e676;
     }
@@ -49,12 +50,12 @@
       height: 100%;
       max-height: 100dvh;
       overflow: hidden;
-      background-color: #040818;
+      background-color: #030614;
       background-image: var(--bg-art, url('./assets/bg-nebula.jpg'));
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      box-shadow: 0 0 40px rgba(0, 240, 255, 0.22);
+      box-shadow: 0 0 42px rgba(0, 240, 255, 0.24);
     }
 
     #fxCanvas {
@@ -66,12 +67,14 @@
       pointer-events: none;
     }
 
-    .scene-tint {
+    .bg-vignette {
       position: absolute;
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      background: linear-gradient(180deg, rgba(2, 5, 16, 0.35) 0%, rgba(2, 5, 16, 0.08) 50%, rgba(2, 5, 16, 0.65) 100%);
+      background:
+        radial-gradient(circle at 50% 48%, rgba(0, 240, 255, 0.06), rgba(2, 5, 16, 0.42) 85%),
+        linear-gradient(180deg, rgba(2, 5, 16, 0.42) 0%, rgba(2, 5, 16, 0.08) 45%, rgba(2, 5, 16, 0.65) 100%);
     }
 
     .ui-layer {
@@ -87,12 +90,29 @@
 
     .ui-layer > * { pointer-events: auto; }
 
-    .cyber-panel {
-      background: linear-gradient(180deg, rgba(11, 23, 56, 0.86) 0%, rgba(5, 11, 28, 0.92) 100%);
-      border: 1px solid rgba(0, 240, 255, 0.6);
-      box-shadow: 0 0 12px rgba(0, 240, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    /* Анимированная неоновая рамка */
+    .anim-frame {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(11, 24, 62, 0.84) 0%, rgba(5, 11, 28, 0.9) 100%);
+      border: 1px solid rgba(0, 240, 255, 0.65);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.24), inset 0 0 10px rgba(41, 121, 255, 0.16);
       backdrop-filter: blur(5px);
       clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px);
+      animation: borderPulse 3.2s ease-in-out infinite;
+    }
+
+    .anim-frame::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.22), transparent);
+      transform: skewX(-24deg);
+      animation: sheenSweep 4.8s ease-in-out infinite;
+      pointer-events: none;
     }
 
     .top-bar {
@@ -103,7 +123,7 @@
       flex-shrink: 0;
     }
 
-    .profile-box {
+    .profile-card {
       display: flex;
       align-items: center;
       gap: 5px;
@@ -113,21 +133,21 @@
       cursor: pointer;
     }
 
-    .avatar-circle {
+    .avatar-badge {
       width: 32px;
       height: 32px;
       border-radius: 50%;
       border: 2px solid var(--cyan);
-      background: radial-gradient(circle at 35% 30%, #2a56a8, #070e22 80%);
-      box-shadow: 0 0 10px rgba(0, 240, 255, 0.55);
+      background: radial-gradient(circle at 35% 30%, #2c5bb5, #070e22 80%);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.65);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .profile-meta { display: flex; flex-direction: column; min-width: 0; width: 100%; }
-    .profile-name {
+    .profile-col { display: flex; flex-direction: column; min-width: 0; width: 100%; }
+    .profile-nick {
       font-size: 11.5px;
       font-weight: 700;
       white-space: nowrap;
@@ -136,7 +156,7 @@
       color: #fff;
     }
 
-    .profile-sub {
+    .profile-xp-row {
       display: flex;
       align-items: center;
       gap: 4px;
@@ -145,7 +165,7 @@
       font-weight: 700;
     }
 
-    .xp-track {
+    .xp-rail {
       flex: 1;
       height: 4px;
       background: rgba(255, 255, 255, 0.16);
@@ -156,10 +176,11 @@
     .xp-bar {
       height: 100%;
       width: 48%;
-      background: linear-gradient(90deg, #a855f7, #00f0ff);
+      background: linear-gradient(90deg, #b829ff, #00f0ff);
+      box-shadow: 0 0 8px var(--cyan);
     }
 
-    .stat-pill {
+    .top-stat {
       display: flex;
       align-items: center;
       gap: 4px;
@@ -169,7 +190,7 @@
       font-weight: 700;
     }
 
-    .stat-sub {
+    .top-sub {
       display: block;
       font-family: 'Rajdhani', sans-serif;
       font-size: 9.5px;
@@ -177,11 +198,11 @@
       line-height: 1;
     }
 
-    .add-btn {
+    .plus-mini {
       width: 16px;
       height: 16px;
       border-radius: 4px;
-      border: 1px solid rgba(160, 248, 255, 0.75);
+      border: 1px solid rgba(160, 248, 255, 0.8);
       background: linear-gradient(180deg, #38bdf8, #0369a1);
       color: #fff;
       font-size: 11px;
@@ -190,13 +211,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 0 8px rgba(0, 240, 255, 0.45);
     }
 
     .gear-btn {
       width: 30px;
       height: 30px;
       border-radius: 7px;
-      border: 1px solid rgba(0, 240, 255, 0.6);
+      border: 1px solid rgba(0, 240, 255, 0.65);
       background: rgba(7, 15, 36, 0.88);
       color: var(--cyan);
       display: flex;
@@ -204,6 +226,7 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.25);
     }
 
     .screen {
@@ -218,7 +241,7 @@
 
     .screen.active { display: flex; }
 
-    .event-rank-row {
+    .event-rank-bar {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -226,35 +249,37 @@
       flex-shrink: 0;
     }
 
-    .cosmic-banner {
+    .event-pill {
       display: flex;
       align-items: center;
       gap: 6px;
       padding: 4px 8px;
-      border-color: rgba(184, 41, 255, 0.75);
-      box-shadow: 0 0 14px rgba(184, 41, 255, 0.32);
+      border-color: rgba(184, 41, 255, 0.82);
+      box-shadow: 0 0 16px rgba(184, 41, 255, 0.35);
       cursor: pointer;
     }
 
-    .cosmic-orb {
+    .vortex-disc {
       width: 24px;
       height: 24px;
       border-radius: 50%;
       background: radial-gradient(circle at 45% 45%, #fff, #00f0ff 35%, #b829ff 70%, #1c0538 100%);
-      animation: spin 4s linear infinite;
+      animation: spinSlow 3.6s linear infinite;
+      box-shadow: 0 0 12px var(--purple);
       flex-shrink: 0;
     }
 
-    .top-rank-box {
+    .rank-pill {
       display: flex;
       align-items: center;
       gap: 5px;
       padding: 4px 8px;
-      border-color: rgba(255, 190, 46, 0.75);
+      border-color: rgba(255, 190, 46, 0.8);
+      box-shadow: 0 0 14px rgba(255, 190, 46, 0.28);
       cursor: pointer;
     }
 
-    .mine-middle {
+    .mine-center-space {
       position: relative;
       flex: 1;
       min-height: 0;
@@ -264,7 +289,7 @@
       pointer-events: none;
     }
 
-    .left-rail {
+    .side-stack {
       display: flex;
       flex-direction: column;
       gap: 5px;
@@ -272,24 +297,25 @@
       pointer-events: auto;
     }
 
-    .rail-btn {
+    .side-action {
       position: relative;
-      width: 96px;
+      width: 98px;
       padding: 5px 7px;
       display: flex;
       align-items: center;
       gap: 5px;
       cursor: pointer;
-      transition: transform 0.12s ease;
+      transition: transform 0.14s ease;
     }
 
-    .rail-btn:active { transform: scale(0.95); }
-    .rail-btn span { font-size: 10.5px; font-weight: 700; line-height: 1.05; text-align: left; }
+    .side-action:hover { transform: translateX(2px); }
+    .side-action:active { transform: scale(0.95); }
+    .side-action span { font-size: 10.5px; font-weight: 700; line-height: 1.05; text-align: left; }
 
-    .alert-badge {
+    .badge-alert {
       position: absolute;
-      top: -3px;
-      right: -2px;
+      top: 1px;
+      right: 3px;
       width: 14px;
       height: 14px;
       border-radius: 50%;
@@ -303,7 +329,7 @@
       box-shadow: 0 0 8px var(--danger);
     }
 
-    .bottom-stage {
+    .bottom-dock {
       display: flex;
       flex-direction: column;
       gap: 5px;
@@ -311,7 +337,7 @@
       flex-shrink: 0;
     }
 
-    .mine-action-row {
+    .mine-trigger-row {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -319,28 +345,42 @@
       position: relative;
     }
 
-    .mine-cta {
+    .mine-btn-gold {
       flex: 1;
-      max-width: 220px;
+      max-width: 224px;
       height: 48px;
       border: none;
       cursor: pointer;
       position: relative;
-      background: linear-gradient(180deg, #fff099 0%, #ffaa00 52%, #b84b00 100%);
+      overflow: hidden;
+      background: linear-gradient(180deg, #fff2a6 0%, #ffaa00 50%, #b84b00 100%);
       clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%);
-      box-shadow: 0 0 22px rgba(255, 170, 0, 0.72);
+      animation: mineGlow 2.2s ease-in-out infinite;
       transition: transform 0.08s ease;
     }
 
-    .mine-cta::before {
+    .mine-btn-gold::before {
       content: '';
       position: absolute;
       inset: 2.5px;
-      background: linear-gradient(180deg, #7a3e00 0%, #381800 80%);
+      background: linear-gradient(180deg, #7d3f00 0%, #381800 80%);
       clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%);
     }
 
-    .mine-cta-inner {
+    .mine-btn-gold::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 245, 177, 0.42), transparent);
+      transform: skewX(-24deg);
+      animation: sheenSweep 3.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .mine-btn-label {
       position: relative;
       z-index: 2;
       display: flex;
@@ -355,24 +395,24 @@
       text-shadow: 0 0 10px rgba(255, 180, 0, 0.9), 0 2px 3px #000;
     }
 
-    .mine-cta:active { transform: scale(0.95); }
+    .mine-btn-gold:active { transform: scale(0.95); }
 
-    .next-reward-box {
-      width: 84px;
+    .reward-card {
+      width: 86px;
       padding: 4px 5px;
       text-align: center;
       cursor: pointer;
-      border-color: rgba(184, 41, 255, 0.75);
+      border-color: rgba(184, 41, 255, 0.8);
     }
 
-    .sub-meters-row {
+    .meters-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 6px;
     }
 
-    .meter-card {
+    .meter-box {
       flex: 1;
       padding: 4px 8px;
       display: flex;
@@ -382,17 +422,17 @@
       cursor: pointer;
     }
 
-    .main-nav {
+    .bottom-bar {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 5px;
       flex-shrink: 0;
     }
 
-    .nav-tab {
+    .bar-tab {
       position: relative;
       background: linear-gradient(180deg, rgba(12, 26, 64, 0.94), rgba(4, 9, 24, 0.98));
-      border: 1px solid rgba(0, 240, 255, 0.45);
+      border: 1px solid rgba(0, 240, 255, 0.5);
       border-radius: 9px;
       padding: 5px 3px;
       display: flex;
@@ -401,16 +441,17 @@
       gap: 2px;
       cursor: pointer;
       color: var(--text-muted);
+      transition: all 0.2s ease;
     }
 
-    .nav-tab.active {
+    .bar-tab.active {
       background: linear-gradient(180deg, rgba(0, 240, 255, 0.34), rgba(29, 112, 255, 0.45));
       border-color: var(--cyan);
       color: #fff;
-      box-shadow: 0 0 14px rgba(0, 240, 255, 0.38);
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.45);
     }
 
-    .nav-tab span { font-size: 11px; font-weight: 700; }
+    .bar-tab span { font-size: 11px; font-weight: 700; }
 
     .floating-gain {
       position: absolute;
@@ -429,7 +470,7 @@
       width: 32px;
       height: 32px;
       border-radius: 7px;
-      border: 1px solid rgba(0, 240, 255, 0.55);
+      border: 1px solid rgba(0, 240, 255, 0.6);
       background: rgba(8, 17, 42, 0.9);
       color: var(--cyan);
       font-size: 18px;
@@ -454,7 +495,7 @@
       padding: 4px;
       border-radius: 6px;
       border: 1px solid var(--gold);
-      background: rgba(255, 190, 46, 0.2);
+      background: rgba(255, 190, 46, 0.22);
       color: #ffe270;
       font-size: 11px;
       font-weight: 700;
@@ -467,7 +508,7 @@
       width: 38px;
       height: 38px;
       border-radius: 9px;
-      border: 1px solid rgba(0, 240, 255, 0.45);
+      border: 1px solid rgba(0, 240, 255, 0.5);
       background: rgba(8, 17, 42, 0.9);
       display: flex;
       align-items: center;
@@ -489,21 +530,22 @@
       font-weight: 700;
       font-size: 11.5px;
       cursor: pointer;
+      box-shadow: 0 0 10px rgba(184, 41, 255, 0.35);
     }
-    .buy-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .buy-btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
 
     .tabs-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 7px; flex-shrink: 0; }
     .tab-chip {
       padding: 6px 4px;
       border-radius: 7px;
-      border: 1px solid rgba(0, 240, 255, 0.4);
+      border: 1px solid rgba(0, 240, 255, 0.45);
       background: rgba(8, 17, 42, 0.88);
       color: var(--text-muted);
       font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
-    .tab-chip.active { border-color: var(--cyan); background: rgba(0, 240, 255, 0.28); color: #fff; }
+    .tab-chip.active { border-color: var(--cyan); background: rgba(0, 240, 255, 0.3); color: #fff; }
 
     .bar-track { height: 5px; background: rgba(255, 255, 255, 0.14); border-radius: 3px; overflow: hidden; margin-top: 4px; }
     .bar-fill { height: 100%; background: linear-gradient(90deg, #00f0ff, #3b82f6); }
@@ -565,10 +607,29 @@
       pointer-events: none;
       transition: all 0.22s ease;
       white-space: nowrap;
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.35);
     }
     .toast-note.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    @keyframes borderPulse {
+      0%, 100% {
+        border-color: rgba(0, 240, 255, 0.55);
+        box-shadow: 0 0 12px rgba(0, 240, 255, 0.2), inset 0 0 8px rgba(41, 121, 255, 0.14);
+      }
+      50% {
+        border-color: rgba(184, 41, 255, 0.88);
+        box-shadow: 0 0 18px rgba(0, 240, 255, 0.42), 0 0 10px rgba(184, 41, 255, 0.28);
+      }
+    }
+    @keyframes sheenSweep {
+      0%, 72% { left: -130%; }
+      100% { left: 150%; }
+    }
+    @keyframes mineGlow {
+      0%, 100% { box-shadow: 0 0 20px rgba(255, 170, 0, 0.65), 0 0 8px rgba(0, 240, 255, 0.25); }
+      50% { box-shadow: 0 0 30px rgba(255, 195, 30, 0.92), 0 0 14px rgba(0, 240, 255, 0.45); }
+    }
     @keyframes floatGain {
       0% { opacity: 1; transform: translateY(0) scale(1); }
       100% { opacity: 0; transform: translateY(-72px) scale(1.22); }
@@ -577,46 +638,46 @@
 </head>
 <body>
 <div id="app">
-  <div class="scene-tint"></div>
+  <div class="bg-vignette"></div>
   <canvas id="fxCanvas"></canvas>
   <div id="toast" class="toast-note"></div>
 
   <div class="ui-layer">
     <div class="top-bar">
-      <div class="cyber-panel profile-box" onclick="openWalletModal()">
-        <div class="avatar-circle">👨‍🚀</div>
-        <div class="profile-meta">
-          <div class="profile-name" id="playerName">TopTap</div>
-          <div class="profile-sub">
+      <div class="anim-frame profile-card" onclick="openWalletModal()">
+        <div class="avatar-badge">👨‍🚀</div>
+        <div class="profile-col">
+          <div class="profile-nick" id="playerName">TopTap</div>
+          <div class="profile-xp-row">
             <span id="playerLvl">Lv.12</span>
-            <div class="xp-track"><div class="xp-bar" id="xpBar"></div></div>
+            <div class="xp-rail"><div class="xp-bar" id="xpBar"></div></div>
             <span id="xpText">478/1,000</span>
           </div>
         </div>
       </div>
 
-      <div class="cyber-panel stat-pill">
+      <div class="anim-frame top-stat">
         <span style="color:var(--gold); font-size:14px;">🪙</span>
         <div>
           <span id="nebBalance">24,680</span>
-          <span class="stat-sub">+<span id="incomeRate">246</span>/h</span>
+          <span class="top-sub">+<span id="incomeRate">246</span>/h</span>
         </div>
-        <button class="add-btn" onclick="openScreen('upgrade')">+</button>
+        <button class="plus-mini" onclick="openScreen('upgrade')">+</button>
       </div>
 
-      <div class="cyber-panel stat-pill">
+      <div class="anim-frame top-stat">
         <span style="color:#e879f9; font-size:13px;">💎</span>
         <span id="crystalCompact">2.5K</span>
-        <button class="add-btn" onclick="openScreen('explore')">+</button>
+        <button class="plus-mini" onclick="openScreen('explore')">+</button>
       </div>
 
       <button class="gear-btn" onclick="openSettings()" aria-label="Settings">⚙️</button>
     </div>
 
     <div id="screen-mine" class="screen active">
-      <div class="event-rank-row">
-        <div class="cyber-panel cosmic-banner" onclick="watchRichAdsBoost()">
-          <div class="cosmic-orb"></div>
+      <div class="event-rank-bar">
+        <div class="anim-frame event-pill" onclick="watchRichAdsBoost()">
+          <div class="vortex-disc"></div>
           <div>
             <div style="font-size:11.5px; font-weight:700; color:#f3d2ff;" data-i18n="cosmicEvent">Cosmic Event</div>
             <div style="font-size:10.5px; color:var(--gold); font-weight:700;">
@@ -625,7 +686,7 @@
           </div>
         </div>
 
-        <div class="cyber-panel top-rank-box" onclick="showToast(t('topToast'))">
+        <div class="anim-frame rank-pill" onclick="showToast(t('topToast'))">
           <span style="font-size:17px;">🏆</span>
           <div style="font-size:10px; color:var(--text-muted); line-height:1.1;">
             <span>Top 100</span>
@@ -634,62 +695,62 @@
         </div>
       </div>
 
-      <div class="mine-middle">
-        <div class="left-rail">
-          <div class="cyber-panel rail-btn" onclick="openDailyModal()">
-            <span class="alert-badge" id="dailyBadge">!</span>
+      <div class="mine-center-space">
+        <div class="side-stack">
+          <div class="anim-frame side-action" onclick="openDailyModal()">
+            <span class="badge-alert" id="dailyBadge">!</span>
             <span>🎁</span>
             <span data-i18n="dailyRewards">Daily Rewards</span>
           </div>
 
-          <div class="cyber-panel rail-btn" onclick="openScreen('missions')">
-            <span class="alert-badge" id="missionsBadge">!</span>
+          <div class="anim-frame side-action" onclick="openScreen('missions')">
+            <span class="badge-alert" id="missionsBadge">!</span>
             <span>📋</span>
             <span data-i18n="missions">Missions</span>
           </div>
 
-          <div class="cyber-panel rail-btn" onclick="showToast(t('achToast'))">
+          <div class="anim-frame side-action" onclick="showToast(t('achToast'))">
             <span>⭐</span>
             <span data-i18n="achievements">Achievements</span>
           </div>
 
-          <div class="cyber-panel rail-btn" onclick="openScreen('friends')">
+          <div class="anim-frame side-action" onclick="openScreen('friends')">
             <span>👥</span>
             <span data-i18n="friends">Friends</span>
           </div>
 
-          <div class="cyber-panel rail-btn" onclick="showToast(t('topToast'))">
+          <div class="anim-frame side-action" onclick="showToast(t('topToast'))">
             <span>🏅</span>
             <span data-i18n="leaderboard">Leaderboard</span>
           </div>
         </div>
       </div>
 
-      <div class="bottom-stage">
-        <div class="mine-action-row">
-          <button class="mine-cta" onclick="handleManualMine(event)">
-            <div class="mine-cta-inner">
+      <div class="bottom-dock">
+        <div class="mine-trigger-row">
+          <button class="mine-btn-gold" onclick="handleManualMine(event)">
+            <div class="mine-btn-label">
               <span>⛏️</span>
               <span data-i18n="mineBtn">MINE</span>
             </div>
           </button>
 
-          <div class="cyber-panel next-reward-box" onclick="watchRichAdsChest()">
+          <div class="anim-frame reward-card" onclick="watchRichAdsChest()">
             <div style="font-size:9.5px; color:var(--text-muted);" data-i18n="nextReward">Next Reward:</div>
             <div style="font-size:11px; font-weight:700; color:#e9a8ff;" id="chestTimer">2h 34m</div>
           </div>
         </div>
 
-        <div class="sub-meters-row">
-          <div class="cyber-panel meter-card" onclick="refillEnergyAd()">
+        <div class="meters-row">
+          <div class="anim-frame meter-box" onclick="refillEnergyAd()">
             <div>
               <div style="font-size:11px; font-weight:700; color:var(--gold);">⚡ <span data-i18n="energyLbl">Energy</span> <span id="energyVal">85 / 100</span></div>
               <div style="font-size:9.5px; color:var(--text-muted);">+1 in <span id="energyTimer">00:12:34</span></div>
             </div>
-            <span class="add-btn">+</span>
+            <span class="plus-mini">+</span>
           </div>
 
-          <div class="cyber-panel meter-card" onclick="watchRichAdsBoost()">
+          <div class="anim-frame meter-box" onclick="watchRichAdsBoost()">
             <div>
               <div style="font-size:11px; font-weight:700; color:var(--cyan);">🚀 <span data-i18n="boostLbl">Boost</span> x2</div>
               <div style="font-size:9.5px; color:var(--text-muted);" id="boostTimer">00:45:12</div>
@@ -711,15 +772,15 @@
       </div>
 
       <div class="boost-grid">
-        <div class="cyber-panel boost-tile">
+        <div class="anim-frame boost-tile">
           <strong>x8</strong>
           <button class="stars-trigger" onclick="prepareStarsBoost('x8')">⭐ 100 Stars</button>
         </div>
-        <div class="cyber-panel boost-tile">
+        <div class="anim-frame boost-tile">
           <strong>x13</strong>
           <button class="stars-trigger" onclick="prepareStarsBoost('x13')">⭐ 250 Stars</button>
         </div>
-        <div class="cyber-panel boost-tile">
+        <div class="anim-frame boost-tile">
           <strong>x20</strong>
           <button class="stars-trigger" onclick="prepareStarsBoost('x20')">⭐ 500 Stars</button>
         </div>
@@ -738,7 +799,7 @@
         <div style="width:32px"></div>
       </div>
 
-      <div class="cyber-panel" style="padding:14px; text-align:center; margin:auto 0;">
+      <div class="anim-frame" style="padding:14px; text-align:center; margin:auto 0;">
         <div style="font-size:44px; margin-bottom:6px;">🪐</div>
         <div style="font-family:'Orbitron'; font-size:15px;">Nebula Prime</div>
         <div style="font-size:12.5px; color:var(--gold); margin:4px 0 10px;"><span data-i18n="rewardLabel">Reward:</span> 3,500 – 7,000 NEB</div>
@@ -769,7 +830,7 @@
         <div style="width:32px"></div>
       </div>
 
-      <div class="cyber-panel" style="padding:14px; text-align:center; margin-bottom:8px;">
+      <div class="anim-frame" style="padding:14px; text-align:center; margin-bottom:8px;">
         <div style="font-size:12.5px; color:var(--text-muted);" data-i18n="invitedLbl">Invited pilots:</div>
         <div style="font-family:'Orbitron'; font-size:24px; color:var(--cyan); margin:4px 0 10px;" id="friendsCount">0</div>
         <button class="action-chip" style="width:100%;" onclick="inviteFriend()" data-i18n="inviteBtn">Invite a friend (+2,000 NEB)</button>
@@ -778,21 +839,21 @@
       <div class="list-scroll" id="friendsList"></div>
     </div>
 
-    <div class="main-nav">
-      <button class="nav-tab active" data-nav="mine" onclick="openScreen('mine')">
+    <div class="bottom-bar">
+      <button class="bar-tab active" data-nav="mine" onclick="openScreen('mine')">
         <span>⛏️</span>
         <span data-i18n="navMine">Mine</span>
       </button>
-      <button class="nav-tab" data-nav="upgrade" onclick="openScreen('upgrade')">
-        <span class="alert-badge">!</span>
+      <button class="bar-tab" data-nav="upgrade" onclick="openScreen('upgrade')">
+        <span class="badge-alert">!</span>
         <span>📈</span>
         <span data-i18n="navUpgrade">Upgrade</span>
       </button>
-      <button class="nav-tab" data-nav="explore" onclick="openScreen('explore')">
+      <button class="bar-tab" data-nav="explore" onclick="openScreen('explore')">
         <span>🪐</span>
         <span data-i18n="navExplore">Explore</span>
       </button>
-      <button class="nav-tab" data-nav="missions" onclick="openScreen('missions')">
+      <button class="bar-tab" data-nav="missions" onclick="openScreen('missions')">
         <span>📋</span>
         <span data-i18n="missions">Missions</span>
       </button>
@@ -800,7 +861,7 @@
   </div>
 
   <div class="modal-wrap" id="modalWrap" onclick="closeModal()">
-    <div class="cyber-panel modal-box" id="modalBox" onclick="event.stopPropagation()"></div>
+    <div class="anim-frame modal-box" id="modalBox" onclick="event.stopPropagation()"></div>
   </div>
 </div>
 
@@ -955,7 +1016,7 @@
     claimed: {}
   };
 
-  let state = JSON.parse(localStorage.getItem('nebula_art_save_v1')) || defaultState;
+  let state = JSON.parse(localStorage.getItem('nebula_frames_v1')) || defaultState;
   let currentTab = 'daily';
   let walletAddr = null;
   let burstPower = 0;
@@ -970,7 +1031,7 @@
   }
 
   function saveState() {
-    localStorage.setItem('nebula_art_save_v1', JSON.stringify(state));
+    localStorage.setItem('nebula_frames_v1', JSON.stringify(state));
     if (FIREBASE_DB_URL) {
       fetch(`${FIREBASE_DB_URL.replace(/\/$/, '')}/players/${playerId}.json`, {
         method: 'PATCH',
@@ -986,9 +1047,7 @@
       manifestUrl: MANIFEST_URL,
       actionsConfiguration: { twaReturnUrl: 'https://t.me' }
     });
-    tonUI.onStatusChange(w => {
-      walletAddr = w?.account?.address || null;
-    });
+    tonUI.onStatusChange(w => { walletAddr = w?.account?.address || null; });
   }
 
   async function connectTonkeeper() {
@@ -1040,7 +1099,7 @@
   function openScreen(name) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById(`screen-${name}`).classList.add('active');
-    document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.getAttribute('data-nav') === name));
+    document.querySelectorAll('.bar-tab').forEach(b => b.classList.toggle('active', b.getAttribute('data-nav') === name));
     if (name === 'upgrade') renderUpgrades();
     if (name === 'missions') renderMissions();
     if (name === 'friends') renderFriends();
@@ -1098,7 +1157,7 @@
     state.upgrades.forEach(u => {
       const cost = getCost(u);
       const card = document.createElement('div');
-      card.className = 'cyber-panel item-card';
+      card.className = 'anim-frame item-card';
       card.innerHTML = `
         <div class="item-icon">${u.icon}</div>
         <div class="item-body">
@@ -1193,7 +1252,7 @@
       else if (done) btn = `<button class="action-chip done" disabled>✓ ${t('doneBtn')}</button>`;
 
       const row = document.createElement('div');
-      row.className = 'cyber-panel item-card';
+      row.className = 'anim-frame item-card';
       row.innerHTML = `
         <div class="item-icon">${done ? '✅' : '🎯'}</div>
         <div class="item-body">
@@ -1231,7 +1290,7 @@
     list.innerHTML = '';
     for (let i = 1; i <= state.friends; i++) {
       const el = document.createElement('div');
-      el.className = 'cyber-panel item-card';
+      el.className = 'anim-frame item-card';
       el.innerHTML = `<div class="item-icon">👨‍🚀</div><div class="item-body"><div class="item-title">Pilot_#${2000 + i}</div><div class="item-desc">+2,000 NEB</div></div>`;
       list.appendChild(el);
     }
@@ -1308,7 +1367,6 @@
 
   setInterval(saveState, 12000);
 
-  /* ================= ЛЁГКИЕ 3D-ЧАСТИЦЫ ПОВЕРХ ФОНОВОГО АРТА ================= */
   const fxCanvas = document.getElementById('fxCanvas');
   const appNode = document.getElementById('app');
   const fxScene = new THREE.Scene();
