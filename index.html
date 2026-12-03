@@ -6,7 +6,6 @@
   <title>NEBULA</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
@@ -462,7 +461,6 @@
       flex-shrink: 0;
     }
 
-    /* Нижнее меню 1-в-1 по эталону: компактные рамки, тёмный фон, неоново-синяя подсветка при нажатии */
     .bottom-bar {
       display: flex;
       align-items: stretch;
@@ -1404,6 +1402,7 @@
     setTimeout(() => el.remove(), 850);
 
     burstPower = 1.0;
+    spawnShootingStar();
     if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
     renderAll();
     saveState();
@@ -1627,53 +1626,295 @@
 
   setInterval(saveState, 12000);
 
+  // Анимация 2D: разноцветные падающие звёзды с затухающим неоновым следом,
+  // взрывы на планете с разными интервалами, перелив кристаллов и свечение кончиков
   const fxCanvas = document.getElementById('fxCanvas');
+  const fxCtx = fxCanvas.getContext('2d');
   const appNode = document.getElementById('app');
-  const fxScene = new THREE.Scene();
-  const fxCam = new THREE.PerspectiveCamera(50, Math.max(1, appNode.clientWidth) / Math.max(1, appNode.clientHeight), 0.1, 50);
-  fxCam.position.z = 6;
 
-  const fxRenderer = new THREE.WebGLRenderer({ canvas: fxCanvas, alpha: true, antialias: true });
-  fxRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  let viewW = 1;
+  let viewH = 1;
 
   function resizeFx() {
-    const w = Math.max(1, appNode.clientWidth);
-    const h = Math.max(1, appNode.clientHeight);
-    fxCam.aspect = w / h;
-    fxCam.updateProjectionMatrix();
-    fxRenderer.setSize(w, h);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    viewW = Math.max(1, appNode.clientWidth);
+    viewH = Math.max(1, appNode.clientHeight);
+    fxCanvas.width = Math.floor(viewW * dpr);
+    fxCanvas.height = Math.floor(viewH * dpr);
+    fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resizeFx();
-
-  const pCount = 90;
-  const pGeo = new THREE.BufferGeometry();
-  const pPos = new Float32Array(pCount * 3);
-  for (let i = 0; i < pCount * 3; i += 3) {
-    pPos[i] = (Math.random() - 0.5) * 7;
-    pPos[i + 1] = (Math.random() - 0.5) * 9;
-    pPos[i + 2] = (Math.random() - 0.5) * 2;
-  }
-  pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-  const sparks = new THREE.Points(
-    pGeo,
-    new THREE.PointsMaterial({ color: 0x67f8ff, size: 0.08, transparent: true, opacity: 0.72 })
-  );
-  fxScene.add(sparks);
-
   window.addEventListener('resize', resizeFx);
   window.visualViewport?.addEventListener('resize', resizeFx);
 
-  function loopFx() {
-    requestAnimationFrame(loopFx);
-    if (burstPower > 0) burstPower = Math.max(0, burstPower - 0.04);
-    sparks.rotation.y += 0.0012 + burstPower * 0.015;
-    sparks.position.y = Math.sin(Date.now() * 0.001) * 0.08;
-    fxRenderer.render(fxScene, fxCam);
+  const STAR_PALETTE = [
+    { core: '#ffffff', glow: 'rgba(0, 229, 255, 0.95)', trail: '0, 229, 255' },
+    { core: '#f5d0fe', glow: 'rgba(192, 38, 211, 0.95)', trail: '192, 38, 211' },
+    { core: '#fef08a', glow: 'rgba(255, 190, 46, 0.95)', trail: '255, 190, 46' },
+    { core: '#a7f3d0', glow: 'rgba(52, 211, 153, 0.95)', trail: '52, 211, 153' },
+    { core: '#bae6fd', glow: 'rgba(59, 130, 246, 0.95)', trail: '59, 130, 246' }
+  ];
+
+  const shootingStars = [];
+  let nextStarIn = 650;
+
+  function spawnShootingStar() {
+    const pal = STAR_PALETTE[Math.floor(Math.random() * STAR_PALETTE.length)];
+    const side = Math.floor(Math.random() * 4); // 0: верх, 1: лево, 2: право, 3: верх-диагональ
+    let x = 0;
+    let y = 0;
+    let angle = Math.PI * 0.35;
+
+    if (side === 0) {
+      x = Math.random() * viewW;
+      y = -12;
+      angle = Math.PI * (0.22 + Math.random() * 0.56);
+    } else if (side === 1) {
+      x = -12;
+      y = Math.random() * viewH * 0.65;
+      angle = Math.PI * (-0.06 + Math.random() * 0.42);
+    } else if (side === 2) {
+      x = viewW + 12;
+      y = Math.random() * viewH * 0.65;
+      angle = Math.PI * (0.64 + Math.random() * 0.42);
+    } else {
+      x = Math.random() * viewW;
+      y = viewH * (0.05 + Math.random() * 0.35);
+      angle = Math.PI * (0.28 + Math.random() * 0.44);
+    }
+
+    const speed = 4.6 + Math.random() * 4.4;
+    shootingStars.push({
+      x,
+      y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      pal,
+      life: 1,
+      decay: 0.011 + Math.random() * 0.008,
+      trail: []
+    });
+  }
+
+  // Взрывы на задней планете (верхняя центральная область планеты) с неравномерными паузами
+  const planetExplosions = [];
+  let nextExplosionIn = 1400 + Math.random() * 2400;
+
+  function scheduleNextExplosion() {
+    // Иногда быстро (~0.9–2.2 сек), иногда долго (~5.5–10.5 сек)
+    if (Math.random() < 0.45) {
+      nextExplosionIn = 900 + Math.random() * 1300;
+    } else {
+      nextExplosionIn = 5500 + Math.random() * 5000;
+    }
+  }
+
+  function spawnPlanetExplosion() {
+    const cx = viewW * (0.36 + Math.random() * 0.28);
+    const cy = viewH * (0.16 + Math.random() * 0.16);
+    const palette = Math.random() < 0.5 ? '0, 229, 255' : '184, 41, 255';
+    const sparks = [];
+    const count = 12 + Math.floor(Math.random() * 10);
+    for (let i = 0; i < count; i++) {
+      const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+      const spd = 0.6 + Math.random() * 1.9;
+      sparks.push({
+        x: cx,
+        y: cy,
+        vx: Math.cos(a) * spd,
+        vy: Math.sin(a) * spd,
+        r: 1.2 + Math.random() * 1.8
+      });
+    }
+    planetExplosions.push({
+      cx,
+      cy,
+      rgb: palette,
+      radius: 2,
+      maxRadius: 16 + Math.random() * 16,
+      alpha: 0.95,
+      sparks
+    });
+    scheduleNextExplosion();
+  }
+
+  // Перелив фоновых кристаллов (лево, центр-низ, право) + точечное свечение на кончиках
+  const crystalZones = [
+    { nx: 0.14, ny: 0.46, w: 68, h: 78, phase: 0.2, tipGlow: true },
+    { nx: 0.11, ny: 0.72, w: 76, h: 86, phase: 1.7, tipGlow: true },
+    { nx: 0.50, ny: 0.57, w: 94, h: 76, phase: 3.1, tipGlow: true },
+    { nx: 0.89, ny: 0.77, w: 84, h: 92, phase: 4.4, tipGlow: true }
+  ];
+
+  const crystalTips = [
+    { nx: 0.13, ny: 0.42, phase: 0.5 },
+    { nx: 0.16, ny: 0.47, phase: 2.1 },
+    { nx: 0.08, ny: 0.68, phase: 1.1 },
+    { nx: 0.48, ny: 0.51, phase: 2.8 },
+    { nx: 0.53, ny: 0.53, phase: 4.1 },
+    { nx: 0.88, ny: 0.70, phase: 1.6 },
+    { nx: 0.93, ny: 0.74, phase: 3.7 }
+  ];
+
+  let lastTime = performance.now();
+
+  function drawFrame(now) {
+    requestAnimationFrame(drawFrame);
+    const dt = Math.min(60, now - lastTime);
+    lastTime = now;
+
+    fxCtx.clearRect(0, 0, viewW, viewH);
+
+    // 1. Переливающиеся кристаллы и свечение на кончиках
+    const tSec = now * 0.0014;
+    crystalZones.forEach(z => {
+      const x = viewW * z.nx;
+      const y = viewH * z.ny;
+      const shift = Math.sin(tSec + z.phase);
+      const hueShift = Math.sin(tSec * 0.7 + z.phase);
+      const r = Math.round(168 + shift * 55);
+      const g = Math.round(90 + hueShift * 65);
+      const b = 255;
+      const alpha = 0.12 + (shift + 1) * 0.075;
+
+      const grad = fxCtx.createRadialGradient(x, y, 2, x, y, Math.max(z.w, z.h) * 0.55);
+      grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${alpha})`);
+      grad.addColorStop(0.55, `rgba(0, 229, 255, ${alpha * 0.55})`);
+      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+      fxCtx.save();
+      fxCtx.globalCompositeOperation = 'screen';
+      fxCtx.fillStyle = grad;
+      fxCtx.beginPath();
+      fxCtx.ellipse(x, y, z.w * 0.52, z.h * 0.46, -0.2, 0, Math.PI * 2);
+      fxCtx.fill();
+      fxCtx.restore();
+    });
+
+    crystalTips.forEach(tip => {
+      const wave = Math.pow(Math.max(0, Math.sin(now * 0.0022 + tip.phase)), 3);
+      if (wave < 0.04) return;
+      const x = viewW * tip.nx;
+      const y = viewH * tip.ny;
+      const radius = 5 + wave * 11;
+
+      const g = fxCtx.createRadialGradient(x, y, 0.5, x, y, radius);
+      g.addColorStop(0, `rgba(255, 255, 255, ${0.85 * wave})`);
+      g.addColorStop(0.4, `rgba(217, 70, 239, ${0.55 * wave})`);
+      g.addColorStop(1, 'rgba(0, 229, 255, 0)');
+
+      fxCtx.save();
+      fxCtx.globalCompositeOperation = 'screen';
+      fxCtx.fillStyle = g;
+      fxCtx.beginPath();
+      fxCtx.arc(x, y, radius, 0, Math.PI * 2);
+      fxCtx.fill();
+      fxCtx.restore();
+    });
+
+    // 2. Небольшие взрывы на задней планете с разными интервалами
+    nextExplosionIn -= dt;
+    if (nextExplosionIn <= 0) {
+      spawnPlanetExplosion();
+    }
+
+    for (let i = planetExplosions.length - 1; i >= 0; i--) {
+      const ex = planetExplosions[i];
+      ex.radius += (ex.maxRadius - ex.radius) * 0.14;
+      ex.alpha -= 0.024;
+
+      if (ex.alpha > 0) {
+        fxCtx.save();
+        fxCtx.globalCompositeOperation = 'screen';
+
+        const flash = fxCtx.createRadialGradient(ex.cx, ex.cy, 1, ex.cx, ex.cy, ex.radius);
+        flash.addColorStop(0, `rgba(255, 255, 255, ${ex.alpha})`);
+        flash.addColorStop(0.45, `rgba(${ex.rgb}, ${ex.alpha * 0.75})`);
+        flash.addColorStop(1, `rgba(${ex.rgb}, 0)`);
+        fxCtx.fillStyle = flash;
+        fxCtx.beginPath();
+        fxCtx.arc(ex.cx, ex.cy, ex.radius, 0, Math.PI * 2);
+        fxCtx.fill();
+
+        fxCtx.strokeStyle = `rgba(${ex.rgb}, ${ex.alpha * 0.85})`;
+        fxCtx.lineWidth = 1.4;
+        fxCtx.beginPath();
+        fxCtx.arc(ex.cx, ex.cy, ex.radius * 0.85, 0, Math.PI * 2);
+        fxCtx.stroke();
+
+        ex.sparks.forEach(sp => {
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          fxCtx.fillStyle = `rgba(255, 248, 220, ${ex.alpha})`;
+          fxCtx.beginPath();
+          fxCtx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+          fxCtx.fill();
+        });
+
+        fxCtx.restore();
+      } else {
+        planetExplosions.splice(i, 1);
+      }
+    }
+
+    // 3. Падающие звёзды с разных сторон и постепенно исчезающий неоновый след
+    nextStarIn -= dt * (1 + burstPower * 1.5);
+    if (nextStarIn <= 0) {
+      spawnShootingStar();
+      nextStarIn = 750 + Math.random() * 1450;
+    }
+
+    for (let i = shootingStars.length - 1; i >= 0; i--) {
+      const s = shootingStars[i];
+      s.trail.push({ x: s.x, y: s.y, alpha: s.life });
+      if (s.trail.length > 22) s.trail.shift();
+
+      s.x += s.vx;
+      s.y += s.vy;
+      s.life -= s.decay;
+
+      // Постепенное затухание следа вместе с падением звезды
+      for (let tIdx = 0; tIdx < s.trail.length; tIdx++) {
+        const pt = s.trail[tIdx];
+        const ratio = (tIdx + 1) / s.trail.length;
+        const a = Math.max(0, ratio * s.life * 0.78);
+        const w = Math.max(0.8, ratio * 3.6 * Math.max(0.35, s.life));
+
+        fxCtx.save();
+        fxCtx.globalCompositeOperation = 'screen';
+        fxCtx.fillStyle = `rgba(${s.pal.trail}, ${a})`;
+        fxCtx.beginPath();
+        fxCtx.arc(pt.x, pt.y, w, 0, Math.PI * 2);
+        fxCtx.fill();
+        fxCtx.restore();
+      }
+
+      if (s.life > 0) {
+        fxCtx.save();
+        fxCtx.globalCompositeOperation = 'screen';
+        fxCtx.shadowColor = s.pal.glow;
+        fxCtx.shadowBlur = 14 * s.life;
+        fxCtx.fillStyle = s.pal.core;
+        fxCtx.beginPath();
+        fxCtx.arc(s.x, s.y, 2.8 * Math.max(0.4, s.life), 0, Math.PI * 2);
+        fxCtx.fill();
+        fxCtx.restore();
+      }
+
+      const outOfBounds = s.x < -60 || s.x > viewW + 60 || s.y < -60 || s.y > viewH + 60;
+      if (s.life <= 0 || outOfBounds) {
+        shootingStars.splice(i, 1);
+      }
+    }
+
+    if (burstPower > 0) {
+      burstPower = Math.max(0, burstPower - 0.03);
+    }
   }
 
   applyLang();
   renderAll();
-  loopFx();
+  requestAnimationFrame(drawFrame);
 </script>
 </body>
 </html>
