@@ -7,6 +7,7 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
@@ -1149,7 +1150,7 @@
     claimedMissions: {}
   };
 
-  let state = JSON.parse(localStorage.getItem('nebula_save_v5')) || defaultState;
+  let state = JSON.parse(localStorage.getItem('nebula_save_v6')) || defaultState;
   let currentMissionTab = 'daily';
   let connectedWalletAddress = null;
   let pulseIntensity = 0;
@@ -1165,7 +1166,7 @@
   }
 
   function saveState() {
-    localStorage.setItem('nebula_save_v5', JSON.stringify(state));
+    localStorage.setItem('nebula_save_v6', JSON.stringify(state));
     if (FIREBASE_DB_URL) {
       const cleanUrl = FIREBASE_DB_URL.replace(/\/$/, '');
       fetch(`${cleanUrl}/players/${playerId}.json`, {
@@ -1185,7 +1186,7 @@
         const remote = await res.json();
         if (remote && typeof remote.neb === 'number') {
           state = { ...defaultState, ...remote };
-          localStorage.setItem('nebula_save_v5', JSON.stringify(state));
+          localStorage.setItem('nebula_save_v6', JSON.stringify(state));
           applyTranslations();
           updateHUD();
         }
@@ -1592,91 +1593,8 @@
 
   setInterval(saveState, 12000);
 
-  /* ================= ПРОЦЕДУРНЫЕ ТЕКСТУРЫ И 3D-СЦЕНА (БЕЗ ВНЕШНИХ ФАЙЛОВ) ================= */
-  function createPlanetTextures() {
-    const c = document.createElement('canvas');
-    c.width = 512;
-    c.height = 256;
-    const ctx = c.getContext('2d');
-
-    const grad = ctx.createLinearGradient(0, 0, 0, 256);
-    grad.addColorStop(0, '#0f2966');
-    grad.addColorStop(0.45, '#1d56b8');
-    grad.addColorStop(0.75, '#143882');
-    grad.addColorStop(1, '#081433');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 512, 256);
-
-    // Материки / облачные вихри
-    for (let i = 0; i < 42; i++) {
-      const x = Math.random() * 512;
-      const y = 30 + Math.random() * 190;
-      const r = 14 + Math.random() * 38;
-      const g = ctx.createRadialGradient(x, y, 2, x, y, r);
-      g.addColorStop(0, i % 3 === 0 ? 'rgba(130, 225, 255, 0.34)' : 'rgba(65, 130, 240, 0.28)');
-      g.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // Кратеры
-    for (let i = 0; i < 65; i++) {
-      const x = Math.random() * 512;
-      const y = 20 + Math.random() * 215;
-      const r = 3 + Math.random() * 11;
-      ctx.strokeStyle = 'rgba(170, 235, 255, 0.22)';
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-
-    return new THREE.CanvasTexture(c);
-  }
-
-  function createGroundTexture() {
-    const c = document.createElement('canvas');
-    c.width = 512;
-    c.height = 512;
-    const ctx = c.getContext('2d');
-    ctx.fillStyle = '#0d142b';
-    ctx.fillRect(0, 0, 512, 512);
-
-    // Скалистые пятна
-    for (let i = 0; i < 180; i++) {
-      const x = Math.random() * 512;
-      const y = Math.random() * 512;
-      const r = 6 + Math.random() * 26;
-      ctx.fillStyle = i % 2 === 0 ? 'rgba(34, 52, 102, 0.35)' : 'rgba(6, 10, 24, 0.45)';
-      ctx.beginPath();
-      ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // Энергожилы на поверхности
-    ctx.strokeStyle = 'rgba(184, 41, 255, 0.28)';
-    ctx.lineWidth = 2;
-    for (let i = 0; i < 10; i++) {
-      ctx.beginPath();
-      let px = Math.random() * 512;
-      let py = Math.random() * 512;
-      ctx.moveTo(px, py);
-      for (let s = 0; s < 5; s++) {
-        px += (Math.random() - 0.5) * 90;
-        py += (Math.random() - 0.5) * 90;
-        ctx.lineTo(px, py);
-      }
-      ctx.stroke();
-    }
-
-    const tex = new THREE.CanvasTexture(c);
-    tex.wrapS = THREE.RepeatWrapping;
-    tex.wrapT = THREE.RepeatWrapping;
-    tex.repeat.set(2, 2);
-    return tex;
-  }
+  /* ================= 3D-СЦЕНА С ЗАГРУЗКОЙ ./assets/station.glb ================= */
+  const STATION_GLB_PATH = './assets/station.glb';
 
   const canvas3d = document.getElementById('threeCanvas');
   const appEl = document.getElementById('app');
@@ -1689,14 +1607,35 @@
   const renderer = new THREE.WebGLRenderer({ canvas: canvas3d, antialias: true, alpha: true });
   renderer.setSize(appEl.clientWidth, appEl.clientHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
-  scene.add(new THREE.AmbientLight(0x5b8cff, 0.95));
+  const pmremGenerator = new THREE.PMREMGenerator(renderer);
+  const envScene = new THREE.Scene();
+  envScene.add(new THREE.Mesh(
+    new THREE.SphereGeometry(20, 24, 24),
+    new THREE.MeshBasicMaterial({ color: 0x162b5c, side: THREE.BackSide })
+  ));
+  const envLightA = new THREE.PointLight(0x00f0ff, 8, 30);
+  envLightA.position.set(8, 8, 8);
+  const envLightB = new THREE.PointLight(0xb829ff, 8, 30);
+  envLightB.position.set(-8, 5, 6);
+  envScene.add(envLightA, envLightB);
+  const envRT = pmremGenerator.fromScene(envScene, 0.04);
+  scene.environment = envRT.texture;
+  pmremGenerator.dispose();
 
-  const dirLight = new THREE.DirectionalLight(0x40f4ff, 1.9);
-  dirLight.position.set(6, 11, 8);
+  scene.add(new THREE.AmbientLight(0x5b8cff, 0.85));
+
+  const dirLight = new THREE.DirectionalLight(0x5ef8ff, 2.1);
+  dirLight.position.set(6, 12, 8);
+  dirLight.castShadow = true;
+  dirLight.shadow.mapSize.set(1024, 1024);
   scene.add(dirLight);
 
-  const purpleLight = new THREE.PointLight(0xb829ff, 2.6, 26);
+  const purpleLight = new THREE.PointLight(0xb829ff, 2.8, 26);
   purpleLight.position.set(-4.2, 1.8, 3.8);
   scene.add(purpleLight);
 
@@ -1704,7 +1643,6 @@
   coreLight.position.set(0, 0.4, 2.2);
   scene.add(coreLight);
 
-  // Звёзды
   const starGeo = new THREE.BufferGeometry();
   const starCount = 1100;
   const starPos = new Float32Array(starCount * 3);
@@ -1720,40 +1658,17 @@
   );
   scene.add(stars3d);
 
-  // Плавающие частицы энергии
-  const sparkGeo = new THREE.BufferGeometry();
-  const sparkCount = 140;
-  const sparkPos = new Float32Array(sparkCount * 3);
-  for (let i = 0; i < sparkCount * 3; i += 3) {
-    sparkPos[i] = (Math.random() - 0.5) * 9;
-    sparkPos[i + 1] = -1.2 + Math.random() * 5.5;
-    sparkPos[i + 2] = (Math.random() - 0.5) * 7;
-  }
-  sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPos, 3));
-  const sparks3d = new THREE.Points(
-    sparkGeo,
-    new THREE.PointsMaterial({ color: 0x00f0ff, size: 0.14, transparent: true, opacity: 0.75 })
-  );
-  scene.add(sparks3d);
-
-  // Фоновая планета с текстурой кратеров и облаков
   const bgPlanetGroup = new THREE.Group();
   bgPlanetGroup.position.set(0.3, 2.35, -11.5);
   const bgPlanet = new THREE.Mesh(
     new THREE.SphereGeometry(5.5, 64, 64),
-    new THREE.MeshStandardMaterial({
-      map: createPlanetTextures(),
-      roughness: 0.68,
-      metalness: 0.15
-    })
+    new THREE.MeshStandardMaterial({ color: 0x1a4bb5, emissive: 0x071330, roughness: 0.65, metalness: 0.2 })
   );
   bgPlanetGroup.add(bgPlanet);
-
   bgPlanetGroup.add(new THREE.Mesh(
     new THREE.SphereGeometry(5.78, 48, 48),
-    new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.15, side: THREE.BackSide })
+    new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.14, side: THREE.BackSide })
   ));
-
   const bgRing = new THREE.Mesh(
     new THREE.RingGeometry(6.7, 7.5, 64),
     new THREE.MeshBasicMaterial({ color: 0x9b5cff, side: THREE.DoubleSide, transparent: true, opacity: 0.34 })
@@ -1763,150 +1678,78 @@
   bgPlanetGroup.add(bgRing);
   scene.add(bgPlanetGroup);
 
-  // Скалистая поверхность с текстурой
-  const groundGeo = new THREE.CylinderGeometry(8.6, 11.2, 2.2, 64);
-  const posAttr = groundGeo.attributes.position;
-  for (let i = 0; i < posAttr.count; i++) {
-    const vx = posAttr.getX(i);
-    const vy = posAttr.getY(i);
-    const vz = posAttr.getZ(i);
-    if (vy > 0.5) {
-      const dist = Math.hypot(vx, vz);
-      const crag = Math.sin(vx * 1.7) * Math.cos(vz * 1.7) * 0.38 + (dist > 3.1 ? (dist - 3.1) * 0.24 : 0);
-      posAttr.setY(i, vy + crag);
-    }
-  }
-  groundGeo.computeVertexNormals();
   const groundMesh = new THREE.Mesh(
-    groundGeo,
-    new THREE.MeshStandardMaterial({
-      map: createGroundTexture(),
-      bumpMap: createGroundTexture(),
-      bumpScale: 0.12,
-      roughness: 0.85,
-      metalness: 0.25
-    })
+    new THREE.CylinderGeometry(8.6, 11.2, 2.2, 64),
+    new THREE.MeshStandardMaterial({ color: 0x101936, emissive: 0x060a18, roughness: 0.85, metalness: 0.3 })
   );
   groundMesh.position.set(0, -2.5, 0);
+  groundMesh.receiveShadow = true;
   scene.add(groundMesh);
 
-  // Многоярусная добывающая станция
-  const stationGroup = new THREE.Group();
-  stationGroup.position.set(0, -1.1, 0);
+  const stationRoot = new THREE.Group();
+  stationRoot.position.set(0, -1.15, 0);
+  scene.add(stationRoot);
 
-  const metalMat = new THREE.MeshStandardMaterial({ color: 0x223b75, emissive: 0x0b1a3d, metalness: 0.78, roughness: 0.26 });
-  const darkMetalMat = new THREE.MeshStandardMaterial({ color: 0x111d3a, metalness: 0.82, roughness: 0.32 });
+  const mixers = [];
 
-  stationGroup.add(new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.85, 0.55, 12), darkMetalMat));
-
-  const midTower = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 1.15, 1.55, 10), metalMat);
-  midTower.position.y = 0.95;
-  stationGroup.add(midTower);
-
-  const upperDeck = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.05, 0.28, 16), metalMat);
-  upperDeck.position.y = 1.65;
-  stationGroup.add(upperDeck);
-
-  const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.42, 1.35, 8), metalMat);
-  spire.position.y = 2.35;
-  stationGroup.add(spire);
-
-  const ring1 = new THREE.Mesh(
-    new THREE.TorusGeometry(1.82, 0.06, 12, 56),
-    new THREE.MeshBasicMaterial({ color: 0x00f0ff })
-  );
-  ring1.rotation.x = Math.PI / 2;
-  ring1.position.y = 0.65;
-  stationGroup.add(ring1);
-
-  const ring2 = new THREE.Mesh(
-    new THREE.TorusGeometry(1.48, 0.05, 12, 56),
-    new THREE.MeshBasicMaterial({ color: 0xb829ff })
-  );
-  ring2.rotation.x = Math.PI / 2;
-  ring2.position.y = 1.65;
-  stationGroup.add(ring2);
-
-  const dome = new THREE.Mesh(
-    new THREE.SphereGeometry(0.46, 24, 24),
-    new THREE.MeshStandardMaterial({ color: 0x5ef8ff, emissive: 0x00b8ff, emissiveIntensity: 1.6, roughness: 0.15 })
-  );
-  dome.position.y = 1.92;
-  stationGroup.add(dome);
-
-  scene.add(stationGroup);
-
-  // Кластер фиолетовых кристаллов на платформе перед базой
-  const crystalGroup = new THREE.Group();
-  const crystalMat = new THREE.MeshStandardMaterial({
-    color: 0xc84bff,
-    emissive: 0x8619e8,
-    emissiveIntensity: 1.35,
-    roughness: 0.18,
-    metalness: 0.45
-  });
-  const crystalSpecs = [
-    [0, -0.75, 2.25, 0.34, 1.75, 0],
-    [-0.35, -0.82, 2.18, 0.24, 1.35, 0.28],
-    [0.36, -0.82, 2.2, 0.26, 1.45, -0.25],
-    [-2.5, -1.0, 1.3, 0.32, 1.5, 0.15],
-    [2.5, -1.05, 1.1, 0.35, 1.6, -0.18]
-  ];
-  crystalSpecs.forEach(([x, y, z, r, sy, rz]) => {
-    const m = new THREE.Mesh(new THREE.OctahedronGeometry(r, 0), crystalMat);
-    m.position.set(x, y, z);
-    m.scale.y = sy;
-    m.rotation.z = rz;
-    crystalGroup.add(m);
-  });
-  scene.add(crystalGroup);
-
-  // Корабли / дроны на орбите с лазерными лучами
-  const drones3d = [];
-  const droneColors = [0x00f0ff, 0xffbe2e, 0xb829ff];
-  for (let i = 0; i < 3; i++) {
-    const dGroup = new THREE.Group();
-    const hull = new THREE.Mesh(
-      new THREE.ConeGeometry(0.28, 0.95, 6),
-      new THREE.MeshStandardMaterial({ color: 0xdbeeff, metalness: 0.82, roughness: 0.22 })
-    );
-    hull.rotation.x = Math.PI / 2;
-
-    const thruster = new THREE.Mesh(
-      new THREE.SphereGeometry(0.11, 12, 12),
-      new THREE.MeshBasicMaterial({ color: droneColors[i] })
-    );
-    thruster.position.z = -0.5;
-    dGroup.add(hull, thruster);
-    scene.add(dGroup);
-
-    const beam = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.022, 0.065, 3.2, 8),
-      new THREE.MeshBasicMaterial({ color: droneColors[i], transparent: true, opacity: 0.35 })
-    );
-    scene.add(beam);
-
-    drones3d.push({
-      group: dGroup,
-      beam,
-      beamMat: beam.material,
-      radius: 2.7 + i * 0.55,
-      y: 0.85 + i * 0.35,
-      speed: (0.013 + i * 0.004) * (i % 2 === 0 ? 1 : -1),
-      angle: i * 2.1
+  function enableShadowsAndPBR(obj, emissiveBoost = 0.25) {
+    obj.traverse(child => {
+      if (child.isMesh) {
+        child.castShadow = true;
+        child.receiveShadow = true;
+        if (child.material) {
+          child.material.envMapIntensity = 1.25;
+          if ('emissiveIntensity' in child.material) {
+            child.material.emissiveIntensity = Math.max(child.material.emissiveIntensity || 0, emissiveBoost);
+          }
+        }
+      }
     });
   }
 
-  // Астероиды
-  const asteroids = [];
-  const astMat = new THREE.MeshStandardMaterial({ color: 0x4c608a, roughness: 0.88, metalness: 0.2 });
-  for (let i = 0; i < 7; i++) {
-    const ast = new THREE.Mesh(new THREE.DodecahedronGeometry(0.36, 1), astMat);
-    ast.position.set((Math.random() - 0.5) * 11, 0.6 + Math.random() * 3.6, -2 - Math.random() * 5.5);
-    const sc = 0.45 + Math.random() * 0.85;
-    ast.scale.set(sc, sc * 0.8, sc);
-    scene.add(ast);
-    asteroids.push({ mesh: ast, rotSpeed: 0.007 + Math.random() * 0.01, drift: (Math.random() - 0.5) * 0.006 });
+  function buildFallbackStation() {
+    const metal = new THREE.MeshStandardMaterial({ color: 0x223b75, metalness: 0.82, roughness: 0.25 });
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.9, 0.7, 12), metal);
+    const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 1.15, 1.8, 10), metal);
+    tower.position.y = 1.1;
+    const dome = new THREE.Mesh(
+      new THREE.SphereGeometry(0.45, 24, 24),
+      new THREE.MeshStandardMaterial({ color: 0x00f0ff, emissive: 0x00a8ff, emissiveIntensity: 1.5, roughness: 0.15 })
+    );
+    dome.position.y = 2.05;
+    stationRoot.add(base, tower, dome);
+    enableShadowsAndPBR(stationRoot, 0.3);
+  }
+
+  buildFallbackStation();
+
+  if (typeof THREE.GLTFLoader === 'function') {
+    const gltfLoader = new THREE.GLTFLoader();
+    gltfLoader.load(
+      STATION_GLB_PATH,
+      gltf => {
+        while (stationRoot.children.length > 0) {
+          stationRoot.remove(stationRoot.children[0]);
+        }
+        const model = gltf.scene;
+        enableShadowsAndPBR(model, 0.35);
+        const box = new THREE.Box3().setFromObject(model);
+        const size = box.getSize(new THREE.Vector3());
+        const maxDim = Math.max(size.x, size.y, size.z) || 1;
+        const scale = 3.2 / maxDim;
+        model.scale.setScalar(scale);
+        model.position.y = -box.min.y * scale;
+        stationRoot.add(model);
+
+        if (gltf.animations && gltf.animations.length > 0) {
+          const mixer = new THREE.AnimationMixer(model);
+          gltf.animations.forEach(clip => mixer.clipAction(clip).play());
+          mixers.push(mixer);
+        }
+      },
+      undefined,
+      () => {}
+    );
   }
 
   window.addEventListener('resize', () => {
@@ -1917,52 +1760,23 @@
     renderer.setSize(w, h);
   });
 
+  const clock = new THREE.Clock();
+
   function animate3D() {
     requestAnimationFrame(animate3D);
+    const delta = clock.getDelta();
 
     if (pulseIntensity > 0) pulseIntensity = Math.max(0, pulseIntensity - 0.035);
 
-    stars3d.rotation.y += 0.00035;
-    sparks3d.rotation.y += 0.0014;
-    sparks3d.position.y = Math.sin(Date.now() * 0.0012) * 0.18;
+    mixers.forEach(m => m.update(delta * (1 + pulseIntensity * 1.4)));
 
+    stars3d.rotation.y += 0.00035;
     bgPlanet.rotation.y += 0.0022;
     bgRing.rotation.z -= 0.0011;
 
-    ring1.rotation.z += 0.015 + pulseIntensity * 0.04;
-    ring2.rotation.z -= 0.02 - pulseIntensity * 0.03;
-
-    const domeScale = 1 + Math.sin(Date.now() * 0.005) * 0.08 + pulseIntensity * 0.36;
-    dome.scale.set(domeScale, domeScale, domeScale);
+    const stScale = 1 + pulseIntensity * 0.04;
+    stationRoot.scale.set(stScale, stScale, stScale);
     coreLight.intensity = 1.8 + pulseIntensity * 3.8;
-
-    drones3d.forEach((d, idx) => {
-      d.angle += d.speed * (1 + pulseIntensity * 1.8);
-      const x = Math.cos(d.angle) * d.radius;
-      const z = Math.sin(d.angle) * d.radius * 0.65;
-      const y = d.y + Math.sin(Date.now() * 0.003 + idx) * 0.15;
-
-      d.group.position.set(x, y, z);
-      const nextX = Math.cos(d.angle + 0.05) * d.radius;
-      const nextZ = Math.sin(d.angle + 0.05) * d.radius * 0.65;
-      d.group.lookAt(nextX, y, nextZ);
-
-      d.beam.position.set(x, y - 1.55, z);
-      d.beamMat.opacity = 0.22 + Math.abs(Math.sin(Date.now() * 0.006 + idx)) * 0.35 + pulseIntensity * 0.45;
-    });
-
-    asteroids.forEach(a => {
-      a.mesh.rotation.x += a.rotSpeed;
-      a.mesh.rotation.y += a.rotSpeed * 0.8;
-      a.mesh.position.x += a.drift;
-      if (a.mesh.position.x > 6.6) a.mesh.position.x = -6.6;
-      if (a.mesh.position.x < -6.6) a.mesh.position.x = 6.6;
-    });
-
-    crystalGroup.children.forEach((c, idx) => {
-      c.rotation.y += 0.009 * (idx % 2 === 0 ? 1 : -1);
-      c.position.y = crystalSpecs[idx][1] + Math.sin(Date.now() * 0.0025 + idx) * 0.05;
-    });
 
     camera.position.x = Math.sin(Date.now() * 0.0005) * 0.35;
     camera.position.y = 2.4 + Math.cos(Date.now() * 0.0004) * 0.14 + pulseIntensity * 0.12;
