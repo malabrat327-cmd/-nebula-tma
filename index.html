@@ -18,7 +18,6 @@
       --blue: #2979ff;
       --purple: #b829ff;
       --gold: #ffbe2e;
-      --orange: #ff7b00;
       --text-main: #ffffff;
       --text-muted: #96b2e6;
       --danger: #ff2e55;
@@ -52,7 +51,7 @@
       height: 100%;
       overflow: hidden;
       background:
-        radial-gradient(circle at 50% 28%, rgba(41, 121, 255, 0.28) 0%, rgba(184, 41, 255, 0.14) 38%, rgba(3, 6, 18, 0.96) 80%),
+        radial-gradient(circle at 52% 24%, rgba(0, 210, 255, 0.24) 0%, rgba(184, 41, 255, 0.16) 36%, rgba(3, 6, 18, 0.96) 78%),
         #030612;
       box-shadow: 0 0 50px rgba(0, 240, 255, 0.18);
     }
@@ -65,16 +64,16 @@
       z-index: 1;
     }
 
-    /* Атмосферная туманность и виньетка поверх 3D */
     .nebula-overlay {
       position: absolute;
       inset: 0;
       z-index: 2;
       pointer-events: none;
       background:
-        radial-gradient(circle at 22% 22%, rgba(0, 240, 255, 0.12), transparent 45%),
-        radial-gradient(circle at 82% 30%, rgba(184, 41, 255, 0.16), transparent 50%),
-        linear-gradient(180deg, rgba(2, 5, 15, 0.45) 0%, rgba(2, 5, 15, 0.08) 45%, rgba(2, 5, 15, 0.72) 100%);
+        radial-gradient(circle at 18% 18%, rgba(0, 240, 255, 0.13), transparent 42%),
+        radial-gradient(circle at 84% 28%, rgba(184, 41, 255, 0.18), transparent 48%),
+        radial-gradient(circle at 50% 62%, rgba(255, 190, 46, 0.06), transparent 40%),
+        linear-gradient(180deg, rgba(2, 5, 15, 0.42) 0%, rgba(2, 5, 15, 0.05) 45%, rgba(2, 5, 15, 0.72) 100%);
     }
 
     .ui-layer {
@@ -90,7 +89,6 @@
 
     .ui-layer > * { pointer-events: auto; }
 
-    /* Детализированная неоновая рамка со скосами */
     .cyber-box {
       position: relative;
       background: linear-gradient(180deg, rgba(13, 27, 64, 0.88) 0%, rgba(6, 13, 33, 0.92) 100%);
@@ -103,7 +101,6 @@
       clip-path: polygon(11px 0, calc(100% - 11px) 0, 100% 11px, 100% calc(100% - 11px), calc(100% - 11px) 100%, 11px 100%, 0 calc(100% - 11px), 0 11px);
     }
 
-    /* ВЕРХНИЙ ХЕДЕР */
     .top-bar {
       display: flex;
       align-items: center;
@@ -134,13 +131,7 @@
       flex-shrink: 0;
     }
 
-    .profile-info {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      width: 100%;
-    }
-
+    .profile-info { display: flex; flex-direction: column; min-width: 0; width: 100%; }
     .username {
       font-weight: 700;
       font-size: 13px;
@@ -151,14 +142,7 @@
       text-shadow: 0 0 6px rgba(0, 240, 255, 0.35);
     }
 
-    .lvl-row {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11px;
-      color: #ffe270;
-      font-weight: 700;
-    }
+    .lvl-row { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #ffe270; font-weight: 700; }
 
     .xp-bar {
       flex: 1;
@@ -218,7 +202,6 @@
       box-shadow: 0 0 12px rgba(0, 240, 255, 0.2);
     }
 
-    /* ЭКРАНЫ */
     .screen {
       display: none;
       flex-direction: column;
@@ -230,12 +213,7 @@
 
     .screen.active { display: flex; }
 
-    .sub-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
+    .sub-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 
     .event-card {
       display: flex;
@@ -251,8 +229,7 @@
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      background:
-        radial-gradient(circle at 50% 50%, #fff 0%, #00f0ff 28%, #b829ff 62%, #24084d 100%);
+      background: radial-gradient(circle at 50% 50%, #fff 0%, #00f0ff 28%, #b829ff 62%, #24084d 100%);
       animation: spin 3.2s linear infinite;
       box-shadow: 0 0 14px var(--purple), 0 0 6px var(--cyan);
       flex-shrink: 0;
@@ -280,22 +257,8 @@
       text-shadow: 0 0 8px rgba(255, 190, 46, 0.5);
     }
 
-    /* СРЕДНЯЯ ЗОНА И БОКОВОЕ МЕНЮ */
-    .mid-zone {
-      position: relative;
-      flex: 1;
-      display: flex;
-      align-items: center;
-      pointer-events: none;
-    }
-
-    .side-menu {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      z-index: 6;
-      pointer-events: auto;
-    }
+    .mid-zone { position: relative; flex: 1; display: flex; align-items: center; pointer-events: none; }
+    .side-menu { display: flex; flex-direction: column; gap: 10px; z-index: 6; pointer-events: auto; }
 
     .side-btn {
       position: relative;
@@ -329,7 +292,6 @@
       box-shadow: 0 0 9px var(--danger);
     }
 
-    /* ЦЕНТРАЛЬНАЯ КНОПКА MINE И ДОХОД */
     .mine-controls {
       display: flex;
       flex-direction: column;
@@ -354,14 +316,7 @@
       color: var(--gold);
     }
 
-    .mine-row {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      position: relative;
-    }
+    .mine-row { width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; position: relative; }
 
     .mine-btn {
       flex: 1;
@@ -402,10 +357,7 @@
       text-shadow: 0 0 12px rgba(255, 180, 0, 0.9), 0 2px 4px #000;
     }
 
-    .mine-btn:active {
-      transform: scale(0.94);
-      filter: brightness(1.22);
-    }
+    .mine-btn:active { transform: scale(0.94); filter: brightness(1.22); }
 
     .chest-box {
       width: 84px;
@@ -434,14 +386,7 @@
       animation: floatUp 0.9s ease-out forwards;
     }
 
-    /* НИЖНЕЕ МЕНЮ */
-    .bottom-nav {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      padding-top: 3px;
-      z-index: 6;
-    }
+    .bottom-nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding-top: 3px; z-index: 6; }
 
     .nav-item {
       background: linear-gradient(180deg, rgba(11, 23, 56, 0.92), rgba(5, 11, 28, 0.96));
@@ -466,14 +411,7 @@
 
     .nav-item span { font-size: 12px; font-weight: 700; }
 
-    /* ВТОРОСТЕПЕННЫЕ ЭКРАНЫ */
-    .screen-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 6px;
-    }
-
+    .screen-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
     .back-btn {
       width: 34px;
       height: 34px;
@@ -497,23 +435,9 @@
     }
     .screen-subtitle { font-size: 12px; color: var(--text-muted); }
 
-    .scroll-list {
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding-right: 2px;
-    }
+    .scroll-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 2px; }
 
-    .upgrade-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 10px;
-      gap: 10px;
-    }
-
+    .upgrade-card { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; gap: 10px; }
     .card-icon-box {
       width: 44px;
       height: 44px;
@@ -551,22 +475,8 @@
     .action-btn .price { font-family: 'Orbitron', sans-serif; font-size: 11px; font-weight: 700; color: #ffe270; }
     .action-btn .btn-lbl { font-size: 12px; font-weight: 700; }
 
-    .boost-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
-    .boost-card {
-      padding: 7px 6px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
-
+    .boost-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+    .boost-card { padding: 7px 6px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
     .boost-mult {
       font-family: 'Orbitron', sans-serif;
       font-size: 15px;
@@ -574,7 +484,6 @@
       color: var(--cyan);
       text-shadow: 0 0 8px rgba(0, 240, 255, 0.5);
     }
-
     .stars-btn {
       width: 100%;
       padding: 4px 6px;
@@ -587,34 +496,16 @@
       cursor: pointer;
     }
 
-    .explore-stage {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .planet-orbit-box {
-      position: relative;
-      width: 245px;
-      height: 210px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
+    .explore-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+    .planet-orbit-box { position: relative; width: 245px; height: 210px; display: flex; align-items: center; justify-content: center; }
     .planet-sphere {
       width: 122px;
       height: 122px;
       border-radius: 50%;
-      background:
-        radial-gradient(circle at 28% 25%, #ffd27d 0%, #ff6a3d 25%, #b829ff 58%, #1d0a42 86%, #060312 100%);
+      background: radial-gradient(circle at 28% 25%, #ffd27d 0%, #ff6a3d 25%, #b829ff 58%, #1d0a42 86%, #060312 100%);
       box-shadow: 0 0 36px rgba(184, 41, 255, 0.7), inset -14px -14px 28px rgba(0, 0, 0, 0.85);
       animation: floatPlanet 4s ease-in-out infinite;
     }
-
     .planet-ring {
       position: absolute;
       width: 212px;
@@ -625,7 +516,6 @@
       transform: rotate(-16deg);
       pointer-events: none;
     }
-
     .satellite-planet {
       position: absolute;
       width: 42px;
@@ -639,7 +529,6 @@
       font-size: 15px;
       box-shadow: 0 0 12px rgba(0, 240, 255, 0.25);
     }
-
     .planet-info-card { padding: 9px 16px; text-align: center; margin-top: -10px; z-index: 3; width: 86%; }
     .planet-info-card h3 { font-family: 'Orbitron', sans-serif; font-size: 15px; }
     .planet-info-card p { font-size: 13px; color: var(--gold); font-weight: 700; }
@@ -683,14 +572,7 @@
       color: #fff;
     }
 
-    .progress-track {
-      width: 100%;
-      height: 6px;
-      background: rgba(255, 255, 255, 0.12);
-      border-radius: 4px;
-      margin-top: 4px;
-      overflow: hidden;
-    }
+    .progress-track { width: 100%; height: 6px; background: rgba(255, 255, 255, 0.12); border-radius: 4px; margin-top: 4px; overflow: hidden; }
     .progress-fill { height: 100%; background: linear-gradient(90deg, #00f0ff, #2979ff); transition: width 0.3s ease; }
 
     .go-btn {
@@ -729,7 +611,6 @@
       padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
-
     .modal-card { width: 100%; max-width: 350px; padding: 16px; text-align: center; }
     .modal-card h3 { font-family: 'Orbitron', sans-serif; font-size: 17px; margin-bottom: 10px; color: var(--cyan); }
 
@@ -779,17 +660,14 @@
 </head>
 <body>
 <div id="app">
-  <!-- РЕАЛИСТИЧНАЯ 3D-СЦЕНА НА THREE.JS -->
   <canvas id="threeCanvas"></canvas>
   <div class="nebula-overlay"></div>
   <div id="toast" class="toast"></div>
 
   <div class="ui-layer">
-    <!-- ВЕРХНИЙ ХЕДЕР -->
     <div class="top-bar">
       <div class="cyber-box profile-pill" onclick="openWalletModal()">
         <div class="avatar-ring">
-          <!-- Космонавт в шлеме -->
           <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
             <circle cx="16" cy="14" r="9" fill="#183266" stroke="#00f0ff" stroke-width="2"/>
             <path d="M10 13c0-3.5 3-6 6-6s6 2.5 6 6v2c0 3-2.5 5-6 5s-6-2-6-5v-2z" fill="#0d1b3e" stroke="#70f5ff" stroke-width="1.5"/>
@@ -839,13 +717,12 @@
       </button>
     </div>
 
-    <!-- ЭКРАН 1: MINE -->
     <div id="screen-mine" class="screen active">
       <div class="sub-header">
         <div class="cyber-box event-card" onclick="watchRichAdsBoost()">
           <div class="vortex-icon"></div>
           <div class="event-text">
-            <div class="title" data-i18n="cosmicEvent">Космическое событие</div>
+            <div class="title" data-i18n="cosmicEvent">Космическая буря x2</div>
             <div class="timer"><span data-i18n="endsIn">До конца:</span> <span id="eventTimer">12:24:00</span></div>
           </div>
         </div>
@@ -901,7 +778,6 @@
         <div class="mine-row">
           <button class="mine-btn" id="mineBtn" onclick="handleManualMine(event)">
             <div class="mine-btn-content">
-              <!-- Кирка добычи -->
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
                 <path d="M4 20L16.5 7.5" stroke="#ffe680" stroke-width="2.6" stroke-linecap="round"/>
                 <path d="M9 4.5c4.5-1.5 9.5 1 11.5 6l-3.2 1.4c-1.4-3.3-4.6-4.9-7.5-4L9 4.5z" fill="#ffbe2e" stroke="#fff3b0" stroke-width="1.2"/>
@@ -923,7 +799,6 @@
       </div>
     </div>
 
-    <!-- ЭКРАН 2: UPGRADE + БУСТЫ-МНОЖИТЕЛИ -->
     <div id="screen-upgrade" class="screen">
       <div class="screen-header">
         <button class="back-btn" onclick="openScreen('mine')">‹</button>
@@ -955,7 +830,6 @@
       <div class="scroll-list" id="upgradeList"></div>
     </div>
 
-    <!-- ЭКРАН 3: EXPLORE -->
     <div id="screen-explore" class="screen">
       <div class="screen-header">
         <button class="back-btn" onclick="openScreen('mine')">‹</button>
@@ -1008,7 +882,6 @@
       </div>
     </div>
 
-    <!-- ЭКРАН 4: MISSIONS -->
     <div id="screen-missions" class="screen">
       <div class="screen-header">
         <button class="back-btn" onclick="openScreen('mine')">‹</button>
@@ -1039,7 +912,6 @@
       </div>
     </div>
 
-    <!-- ЭКРАН 5: FRIENDS -->
     <div id="screen-friends" class="screen">
       <div class="screen-header">
         <button class="back-btn" onclick="openScreen('mine')">‹</button>
@@ -1062,7 +934,6 @@
       <div class="scroll-list" id="friendsList"></div>
     </div>
 
-    <!-- НИЖНЕЕ МЕНЮ -->
     <div class="bottom-nav">
       <div class="nav-item active" data-nav="mine" onclick="openScreen('mine')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1097,7 +968,6 @@
     </div>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО -->
   <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
     <div class="cyber-box modal-card" id="modalContent" onclick="event.stopPropagation()"></div>
   </div>
@@ -1108,7 +978,6 @@
   const FIREBASE_DB_URL = "";
   const MANIFEST_URL = "https://malabrat327-cmd.github.io/-nebula-tma/tonconnect-manifest.json";
 
-  /* ================= ЛОКАЛИЗАЦИЯ (RU / EN) ================= */
   // Юзернеймы, название проекта NEBULA и валюта NEB остаются без перевода
   const I18N = {
     ru: {
@@ -1253,7 +1122,6 @@
     }
   };
 
-  /* ================= СОСТОЯНИЕ ИГРЫ ================= */
   const defaultState = {
     lang: 'ru',
     neb: 24680,
@@ -1281,7 +1149,7 @@
     claimedMissions: {}
   };
 
-  let state = JSON.parse(localStorage.getItem('nebula_save_v3')) || defaultState;
+  let state = JSON.parse(localStorage.getItem('nebula_save_v5')) || defaultState;
   let currentMissionTab = 'daily';
   let connectedWalletAddress = null;
   let pulseIntensity = 0;
@@ -1293,14 +1161,11 @@
     tg.ready();
     tg.expand();
     const u = tg.initDataUnsafe?.user;
-    if (u) {
-      document.getElementById('playerName').textContent = u.username ? `@${u.username}` : u.first_name;
-    }
+    if (u) document.getElementById('playerName').textContent = u.username ? `@${u.username}` : u.first_name;
   }
 
-  /* ================= FIREBASE REALTIME DATABASE ================= */
   function saveState() {
-    localStorage.setItem('nebula_save_v3', JSON.stringify(state));
+    localStorage.setItem('nebula_save_v5', JSON.stringify(state));
     if (FIREBASE_DB_URL) {
       const cleanUrl = FIREBASE_DB_URL.replace(/\/$/, '');
       fetch(`${cleanUrl}/players/${playerId}.json`, {
@@ -1320,7 +1185,7 @@
         const remote = await res.json();
         if (remote && typeof remote.neb === 'number') {
           state = { ...defaultState, ...remote };
-          localStorage.setItem('nebula_save_v3', JSON.stringify(state));
+          localStorage.setItem('nebula_save_v5', JSON.stringify(state));
           applyTranslations();
           updateHUD();
         }
@@ -1328,14 +1193,12 @@
     } catch (_) {}
   }
 
-  /* ================= TON CONNECT & TONKEEPER ================= */
   let tonConnectUI = null;
   if (window.TON_CONNECT_UI) {
     tonConnectUI = new window.TON_CONNECT_UI.TonConnectUI({
       manifestUrl: MANIFEST_URL,
       actionsConfiguration: { twaReturnUrl: 'https://t.me' }
     });
-
     tonConnectUI.onStatusChange(wallet => {
       if (wallet && wallet.account) {
         connectedWalletAddress = wallet.account.address;
@@ -1349,11 +1212,8 @@
 
   async function connectTonkeeper() {
     if (!tonConnectUI) return showToast('TON Connect SDK unavailable');
-    try {
-      await tonConnectUI.openSingleWalletModal('tonkeeper');
-    } catch (_) {
-      await tonConnectUI.openModal();
-    }
+    try { await tonConnectUI.openSingleWalletModal('tonkeeper'); }
+    catch (_) { await tonConnectUI.openModal(); }
   }
 
   async function disconnectWallet() {
@@ -1363,22 +1223,11 @@
     }
   }
 
-  /* ================= RICHADS ================= */
   function showRichAdsReward(onReward, toastKey) {
     if (typeof window.RichAdsShowRewarded === 'function') {
       window.RichAdsShowRewarded({
-        onReward: () => {
-          onReward();
-          showToast(t(toastKey));
-          updateHUD();
-          saveState();
-        },
-        onError: () => {
-          onReward();
-          showToast(t(toastKey));
-          updateHUD();
-          saveState();
-        }
+        onReward: () => { onReward(); showToast(t(toastKey)); updateHUD(); saveState(); },
+        onError: () => { onReward(); showToast(t(toastKey)); updateHUD(); saveState(); }
       });
       return;
     }
@@ -1388,8 +1237,8 @@
     saveState();
   }
 
-  function watchRichAdsBoost() { showRichAdsReward(() => { state.neb += 500; pulseIntensity = 1; }, 'adRewardToast'); }
-  function watchRichAdsChest() { showRichAdsReward(() => { state.neb += 500; state.chestSeconds = 7200; }, 'adRewardToast'); }
+  function watchRichAdsBoost() { showRichAdsReward(() => { state.neb += 500; pulseIntensity = 1.2; }, 'adRewardToast'); }
+  function watchRichAdsChest() { showRichAdsReward(() => { state.neb += 500; state.chestSeconds = 7200; pulseIntensity = 0.8; }, 'adRewardToast'); }
   function watchRichAdsExpedition() {
     if (state.expeditionEnd) {
       showRichAdsReward(() => { state.expeditionEnd = Date.now() - 1000; updateExpeditionUI(); }, 'adExpToast');
@@ -1398,11 +1247,7 @@
     }
   }
 
-  function prepareStarsBoost(multTag) {
-    showToast(`${multTag}: ${t('starsLater')}`);
-  }
-
-  /* ================= ЛОКАЛИЗАЦИЯ И ИНТЕРФЕЙС ================= */
+  function prepareStarsBoost(multTag) { showToast(`${multTag}: ${t('starsLater')}`); }
   function t(key) { return I18N[state.lang]?.[key] || key; }
 
   function applyTranslations() {
@@ -1449,10 +1294,7 @@
     state.neb += gain;
     state.tapsCount += 1;
     state.xp += 1.5;
-    if (state.xp >= 100) {
-      state.xp = 0;
-      state.level += 1;
-    }
+    if (state.xp >= 100) { state.xp = 0; state.level += 1; }
 
     const appRect = document.getElementById('app').getBoundingClientRect();
     const x = (e.clientX ? e.clientX - appRect.left : appRect.width / 2) + (Math.random() * 40 - 20);
@@ -1483,9 +1325,7 @@
       const card = document.createElement('div');
       card.className = 'cyber-box upgrade-card';
       card.innerHTML = `
-        <div class="card-icon-box" style="border-color:${u.color}">
-          <span style="font-size:20px;">⚙️</span>
-        </div>
+        <div class="card-icon-box" style="border-color:${u.color}">⚙️</div>
         <div class="card-info">
           <div class="card-top-row">
             <span class="card-name">${t('upg_' + u.id + '_name')}</span>
@@ -1752,88 +1592,179 @@
 
   setInterval(saveState, 12000);
 
-  /* ================= 3D-СЦЕНА THREE.JS (ПЛАНЕТА, БАЗА, ДРОНЫ, КРИСТАЛЛЫ, АСТЕРОИДЫ) ================= */
+  /* ================= ПРОЦЕДУРНЫЕ ТЕКСТУРЫ И 3D-СЦЕНА (БЕЗ ВНЕШНИХ ФАЙЛОВ) ================= */
+  function createPlanetTextures() {
+    const c = document.createElement('canvas');
+    c.width = 512;
+    c.height = 256;
+    const ctx = c.getContext('2d');
+
+    const grad = ctx.createLinearGradient(0, 0, 0, 256);
+    grad.addColorStop(0, '#0f2966');
+    grad.addColorStop(0.45, '#1d56b8');
+    grad.addColorStop(0.75, '#143882');
+    grad.addColorStop(1, '#081433');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 512, 256);
+
+    // Материки / облачные вихри
+    for (let i = 0; i < 42; i++) {
+      const x = Math.random() * 512;
+      const y = 30 + Math.random() * 190;
+      const r = 14 + Math.random() * 38;
+      const g = ctx.createRadialGradient(x, y, 2, x, y, r);
+      g.addColorStop(0, i % 3 === 0 ? 'rgba(130, 225, 255, 0.34)' : 'rgba(65, 130, 240, 0.28)');
+      g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Кратеры
+    for (let i = 0; i < 65; i++) {
+      const x = Math.random() * 512;
+      const y = 20 + Math.random() * 215;
+      const r = 3 + Math.random() * 11;
+      ctx.strokeStyle = 'rgba(170, 235, 255, 0.22)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    return new THREE.CanvasTexture(c);
+  }
+
+  function createGroundTexture() {
+    const c = document.createElement('canvas');
+    c.width = 512;
+    c.height = 512;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#0d142b';
+    ctx.fillRect(0, 0, 512, 512);
+
+    // Скалистые пятна
+    for (let i = 0; i < 180; i++) {
+      const x = Math.random() * 512;
+      const y = Math.random() * 512;
+      const r = 6 + Math.random() * 26;
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(34, 52, 102, 0.35)' : 'rgba(6, 10, 24, 0.45)';
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Энергожилы на поверхности
+    ctx.strokeStyle = 'rgba(184, 41, 255, 0.28)';
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 10; i++) {
+      ctx.beginPath();
+      let px = Math.random() * 512;
+      let py = Math.random() * 512;
+      ctx.moveTo(px, py);
+      for (let s = 0; s < 5; s++) {
+        px += (Math.random() - 0.5) * 90;
+        py += (Math.random() - 0.5) * 90;
+        ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    }
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(2, 2);
+    return tex;
+  }
+
   const canvas3d = document.getElementById('threeCanvas');
   const appEl = document.getElementById('app');
   const scene = new THREE.Scene();
 
-  const camera = new THREE.PerspectiveCamera(45, appEl.clientWidth / appEl.clientHeight, 0.1, 200);
-  camera.position.set(0, 2.6, 11.5);
-  camera.lookAt(0, 0.3, 0);
+  const camera = new THREE.PerspectiveCamera(44, appEl.clientWidth / appEl.clientHeight, 0.1, 200);
+  camera.position.set(0, 2.4, 11.4);
+  camera.lookAt(0, 0.2, 0);
 
   const renderer = new THREE.WebGLRenderer({ canvas: canvas3d, antialias: true, alpha: true });
   renderer.setSize(appEl.clientWidth, appEl.clientHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-  // Освещение сцены
-  const ambientLight = new THREE.AmbientLight(0x5288ff, 0.9);
-  scene.add(ambientLight);
+  scene.add(new THREE.AmbientLight(0x5b8cff, 0.95));
 
-  const dirLight = new THREE.DirectionalLight(0x00f0ff, 1.8);
-  dirLight.position.set(6, 10, 8);
+  const dirLight = new THREE.DirectionalLight(0x40f4ff, 1.9);
+  dirLight.position.set(6, 11, 8);
   scene.add(dirLight);
 
-  const purpleLight = new THREE.PointLight(0xb829ff, 2.2, 24);
-  purpleLight.position.set(-4, 2, 4);
+  const purpleLight = new THREE.PointLight(0xb829ff, 2.6, 26);
+  purpleLight.position.set(-4.2, 1.8, 3.8);
   scene.add(purpleLight);
 
-  const coreLight = new THREE.PointLight(0xffbe2e, 1.5, 16);
-  coreLight.position.set(0, 0.5, 2);
+  const coreLight = new THREE.PointLight(0xffbe2e, 1.8, 16);
+  coreLight.position.set(0, 0.4, 2.2);
   scene.add(coreLight);
 
-  // Звёздное поле 3D
+  // Звёзды
   const starGeo = new THREE.BufferGeometry();
-  const starCount = 900;
-  const starPositions = new Float32Array(starCount * 3);
+  const starCount = 1100;
+  const starPos = new Float32Array(starCount * 3);
   for (let i = 0; i < starCount * 3; i += 3) {
-    starPositions[i] = (Math.random() - 0.5) * 65;
-    starPositions[i + 1] = (Math.random() - 0.5) * 65;
-    starPositions[i + 2] = -10 - Math.random() * 45;
+    starPos[i] = (Math.random() - 0.5) * 70;
+    starPos[i + 1] = (Math.random() - 0.5) * 70;
+    starPos[i + 2] = -10 - Math.random() * 50;
   }
-  starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
-  const starMat = new THREE.PointsMaterial({ color: 0xdbeeff, size: 0.16, transparent: true, opacity: 0.85 });
-  const stars3d = new THREE.Points(starGeo, starMat);
+  starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+  const stars3d = new THREE.Points(
+    starGeo,
+    new THREE.PointsMaterial({ color: 0xe6f6ff, size: 0.17, transparent: true, opacity: 0.9 })
+  );
   scene.add(stars3d);
 
-  // Огромная фоновая 3D-планета с кольцом
+  // Плавающие частицы энергии
+  const sparkGeo = new THREE.BufferGeometry();
+  const sparkCount = 140;
+  const sparkPos = new Float32Array(sparkCount * 3);
+  for (let i = 0; i < sparkCount * 3; i += 3) {
+    sparkPos[i] = (Math.random() - 0.5) * 9;
+    sparkPos[i + 1] = -1.2 + Math.random() * 5.5;
+    sparkPos[i + 2] = (Math.random() - 0.5) * 7;
+  }
+  sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPos, 3));
+  const sparks3d = new THREE.Points(
+    sparkGeo,
+    new THREE.PointsMaterial({ color: 0x00f0ff, size: 0.14, transparent: true, opacity: 0.75 })
+  );
+  scene.add(sparks3d);
+
+  // Фоновая планета с текстурой кратеров и облаков
   const bgPlanetGroup = new THREE.Group();
-  bgPlanetGroup.position.set(0.4, 2.2, -11);
-  const bgPlanetGeo = new THREE.SphereGeometry(5.6, 48, 48);
-  const bgPlanetMat = new THREE.MeshStandardMaterial({
-    color: 0x1d4ed8,
-    emissive: 0x091942,
-    roughness: 0.65,
-    metalness: 0.2
-  });
-  const bgPlanet = new THREE.Mesh(bgPlanetGeo, bgPlanetMat);
+  bgPlanetGroup.position.set(0.3, 2.35, -11.5);
+  const bgPlanet = new THREE.Mesh(
+    new THREE.SphereGeometry(5.5, 64, 64),
+    new THREE.MeshStandardMaterial({
+      map: createPlanetTextures(),
+      roughness: 0.68,
+      metalness: 0.15
+    })
+  );
   bgPlanetGroup.add(bgPlanet);
 
-  // Атмосферное свечение вокруг фоновой планеты
-  const atmoGeo = new THREE.SphereGeometry(5.85, 48, 48);
-  const atmoMat = new THREE.MeshBasicMaterial({
-    color: 0x00f0ff,
-    transparent: true,
-    opacity: 0.14,
-    side: THREE.BackSide
-  });
-  bgPlanetGroup.add(new THREE.Mesh(atmoGeo, atmoMat));
+  bgPlanetGroup.add(new THREE.Mesh(
+    new THREE.SphereGeometry(5.78, 48, 48),
+    new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.15, side: THREE.BackSide })
+  ));
 
-  // Кольцо фоновой планеты
-  const bgRingGeo = new THREE.RingGeometry(6.8, 7.6, 64);
-  const bgRingMat = new THREE.MeshBasicMaterial({
-    color: 0x7c4dff,
-    side: THREE.DoubleSide,
-    transparent: true,
-    opacity: 0.35
-  });
-  const bgRing = new THREE.Mesh(bgRingGeo, bgRingMat);
+  const bgRing = new THREE.Mesh(
+    new THREE.RingGeometry(6.7, 7.5, 64),
+    new THREE.MeshBasicMaterial({ color: 0x9b5cff, side: THREE.DoubleSide, transparent: true, opacity: 0.34 })
+  );
   bgRing.rotation.x = Math.PI * 0.42;
-  bgRing.rotation.y = 0.18;
+  bgRing.rotation.y = 0.16;
   bgPlanetGroup.add(bgRing);
   scene.add(bgPlanetGroup);
 
-  // Поверхность планеты под базой (скалистый кратер-платформа)
-  const groundGeo = new THREE.CylinderGeometry(8.5, 11, 2.2, 48);
+  // Скалистая поверхность с текстурой
+  const groundGeo = new THREE.CylinderGeometry(8.6, 11.2, 2.2, 64);
   const posAttr = groundGeo.attributes.position;
   for (let i = 0; i < posAttr.count; i++) {
     const vx = posAttr.getX(i);
@@ -1841,139 +1772,141 @@
     const vz = posAttr.getZ(i);
     if (vy > 0.5) {
       const dist = Math.hypot(vx, vz);
-      const ridge = Math.sin(vx * 1.4) * Math.cos(vz * 1.4) * 0.35 + (dist > 3.2 ? (dist - 3.2) * 0.22 : 0);
-      posAttr.setY(i, vy + ridge);
+      const crag = Math.sin(vx * 1.7) * Math.cos(vz * 1.7) * 0.38 + (dist > 3.1 ? (dist - 3.1) * 0.24 : 0);
+      posAttr.setY(i, vy + crag);
     }
   }
   groundGeo.computeVertexNormals();
-  const groundMat = new THREE.MeshStandardMaterial({
-    color: 0x111936,
-    emissive: 0x070b1c,
-    roughness: 0.85,
-    metalness: 0.25
-  });
-  const groundMesh = new THREE.Mesh(groundGeo, groundMat);
+  const groundMesh = new THREE.Mesh(
+    groundGeo,
+    new THREE.MeshStandardMaterial({
+      map: createGroundTexture(),
+      bumpMap: createGroundTexture(),
+      bumpScale: 0.12,
+      roughness: 0.85,
+      metalness: 0.25
+    })
+  );
   groundMesh.position.set(0, -2.5, 0);
   scene.add(groundMesh);
 
-  // Светящиеся кристаллы на поверхности
-  const crystalGroup = new THREE.Group();
-  const crystalMat = new THREE.MeshStandardMaterial({
-    color: 0xb829ff,
-    emissive: 0x7b1fa2,
-    emissiveIntensity: 1.2,
-    roughness: 0.2,
-    metalness: 0.5
-  });
-  const crystalCoords = [
-    [-2.4, -1.0, 1.4],
-    [2.5, -1.1, 1.1],
-    [-1.7, -1.2, -1.5],
-    [2.1, -1.0, -1.3]
-  ];
-  crystalCoords.forEach(([x, y, z], idx) => {
-    const cGeo = new THREE.OctahedronGeometry(0.32 + (idx % 2) * 0.1, 0);
-    const cMesh = new THREE.Mesh(cGeo, crystalMat);
-    cMesh.position.set(x, y, z);
-    cMesh.scale.y = 1.6;
-    crystalGroup.add(cMesh);
-  });
-  scene.add(crystalGroup);
-
-  // Космическая добывающая станция в центре
+  // Многоярусная добывающая станция
   const stationGroup = new THREE.Group();
   stationGroup.position.set(0, -1.1, 0);
 
-  const baseTowerGeo = new THREE.CylinderGeometry(0.9, 1.35, 2.2, 8);
-  const towerMat = new THREE.MeshStandardMaterial({
-    color: 0x1b2f5e,
-    emissive: 0x091838,
-    metalness: 0.75,
-    roughness: 0.28
-  });
-  stationGroup.add(new THREE.Mesh(baseTowerGeo, towerMat));
+  const metalMat = new THREE.MeshStandardMaterial({ color: 0x223b75, emissive: 0x0b1a3d, metalness: 0.78, roughness: 0.26 });
+  const darkMetalMat = new THREE.MeshStandardMaterial({ color: 0x111d3a, metalness: 0.82, roughness: 0.32 });
 
-  // Неоновые кольца станции
+  stationGroup.add(new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.85, 0.55, 12), darkMetalMat));
+
+  const midTower = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 1.15, 1.55, 10), metalMat);
+  midTower.position.y = 0.95;
+  stationGroup.add(midTower);
+
+  const upperDeck = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.05, 0.28, 16), metalMat);
+  upperDeck.position.y = 1.65;
+  stationGroup.add(upperDeck);
+
+  const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.42, 1.35, 8), metalMat);
+  spire.position.y = 2.35;
+  stationGroup.add(spire);
+
   const ring1 = new THREE.Mesh(
-    new THREE.TorusGeometry(1.75, 0.06, 12, 48),
+    new THREE.TorusGeometry(1.82, 0.06, 12, 56),
     new THREE.MeshBasicMaterial({ color: 0x00f0ff })
   );
   ring1.rotation.x = Math.PI / 2;
-  ring1.position.y = 0.55;
+  ring1.position.y = 0.65;
   stationGroup.add(ring1);
 
   const ring2 = new THREE.Mesh(
-    new THREE.TorusGeometry(1.3, 0.05, 12, 48),
+    new THREE.TorusGeometry(1.48, 0.05, 12, 56),
     new THREE.MeshBasicMaterial({ color: 0xb829ff })
   );
   ring2.rotation.x = Math.PI / 2;
-  ring2.position.y = 1.25;
+  ring2.position.y = 1.65;
   stationGroup.add(ring2);
 
-  // Верхний энергокупол
   const dome = new THREE.Mesh(
-    new THREE.SphereGeometry(0.55, 24, 24),
-    new THREE.MeshStandardMaterial({
-      color: 0x00f0ff,
-      emissive: 0x00a8ff,
-      emissiveIntensity: 1.5,
-      roughness: 0.15
-    })
+    new THREE.SphereGeometry(0.46, 24, 24),
+    new THREE.MeshStandardMaterial({ color: 0x5ef8ff, emissive: 0x00b8ff, emissiveIntensity: 1.6, roughness: 0.15 })
   );
-  dome.position.y = 1.65;
+  dome.position.y = 1.92;
   stationGroup.add(dome);
 
   scene.add(stationGroup);
 
-  // Орбитальные дроны и лазерные лучи добычи
+  // Кластер фиолетовых кристаллов на платформе перед базой
+  const crystalGroup = new THREE.Group();
+  const crystalMat = new THREE.MeshStandardMaterial({
+    color: 0xc84bff,
+    emissive: 0x8619e8,
+    emissiveIntensity: 1.35,
+    roughness: 0.18,
+    metalness: 0.45
+  });
+  const crystalSpecs = [
+    [0, -0.75, 2.25, 0.34, 1.75, 0],
+    [-0.35, -0.82, 2.18, 0.24, 1.35, 0.28],
+    [0.36, -0.82, 2.2, 0.26, 1.45, -0.25],
+    [-2.5, -1.0, 1.3, 0.32, 1.5, 0.15],
+    [2.5, -1.05, 1.1, 0.35, 1.6, -0.18]
+  ];
+  crystalSpecs.forEach(([x, y, z, r, sy, rz]) => {
+    const m = new THREE.Mesh(new THREE.OctahedronGeometry(r, 0), crystalMat);
+    m.position.set(x, y, z);
+    m.scale.y = sy;
+    m.rotation.z = rz;
+    crystalGroup.add(m);
+  });
+  scene.add(crystalGroup);
+
+  // Корабли / дроны на орбите с лазерными лучами
   const drones3d = [];
   const droneColors = [0x00f0ff, 0xffbe2e, 0xb829ff];
   for (let i = 0; i < 3; i++) {
     const dGroup = new THREE.Group();
-    const body = new THREE.Mesh(
-      new THREE.BoxGeometry(0.55, 0.18, 0.35),
-      new THREE.MeshStandardMaterial({ color: 0xdbeeff, metalness: 0.8, roughness: 0.2 })
+    const hull = new THREE.Mesh(
+      new THREE.ConeGeometry(0.28, 0.95, 6),
+      new THREE.MeshStandardMaterial({ color: 0xdbeeff, metalness: 0.82, roughness: 0.22 })
     );
-    const glow = new THREE.Mesh(
+    hull.rotation.x = Math.PI / 2;
+
+    const thruster = new THREE.Mesh(
       new THREE.SphereGeometry(0.11, 12, 12),
       new THREE.MeshBasicMaterial({ color: droneColors[i] })
     );
-    glow.position.y = -0.1;
-    dGroup.add(body, glow);
+    thruster.position.z = -0.5;
+    dGroup.add(hull, thruster);
     scene.add(dGroup);
 
-    // Луч добычи вниз к поверхности
-    const beamGeo = new THREE.CylinderGeometry(0.025, 0.06, 3.2, 8);
-    const beamMat = new THREE.MeshBasicMaterial({
-      color: droneColors[i],
-      transparent: true,
-      opacity: 0.35
-    });
-    const beam = new THREE.Mesh(beamGeo, beamMat);
+    const beam = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.022, 0.065, 3.2, 8),
+      new THREE.MeshBasicMaterial({ color: droneColors[i], transparent: true, opacity: 0.35 })
+    );
     scene.add(beam);
 
     drones3d.push({
       group: dGroup,
       beam,
-      beamMat,
-      radius: 2.6 + i * 0.55,
-      y: 0.7 + i * 0.35,
-      speed: (0.014 + i * 0.004) * (i % 2 === 0 ? 1 : -1),
+      beamMat: beam.material,
+      radius: 2.7 + i * 0.55,
+      y: 0.85 + i * 0.35,
+      speed: (0.013 + i * 0.004) * (i % 2 === 0 ? 1 : -1),
       angle: i * 2.1
     });
   }
 
-  // Летающие астероиды на орбите
+  // Астероиды
   const asteroids = [];
-  const astGeo = new THREE.DodecahedronGeometry(0.35, 0);
-  const astMat = new THREE.MeshStandardMaterial({ color: 0x4b5d82, roughness: 0.9 });
-  for (let i = 0; i < 6; i++) {
-    const ast = new THREE.Mesh(astGeo, astMat);
-    ast.position.set((Math.random() - 0.5) * 11, 0.5 + Math.random() * 3.5, -2 - Math.random() * 5);
-    const sc = 0.5 + Math.random() * 0.9;
-    ast.scale.set(sc, sc, sc);
+  const astMat = new THREE.MeshStandardMaterial({ color: 0x4c608a, roughness: 0.88, metalness: 0.2 });
+  for (let i = 0; i < 7; i++) {
+    const ast = new THREE.Mesh(new THREE.DodecahedronGeometry(0.36, 1), astMat);
+    ast.position.set((Math.random() - 0.5) * 11, 0.6 + Math.random() * 3.6, -2 - Math.random() * 5.5);
+    const sc = 0.45 + Math.random() * 0.85;
+    ast.scale.set(sc, sc * 0.8, sc);
     scene.add(ast);
-    asteroids.push({ mesh: ast, rotSpeed: 0.008 + Math.random() * 0.01, drift: (Math.random() - 0.5) * 0.006 });
+    asteroids.push({ mesh: ast, rotSpeed: 0.007 + Math.random() * 0.01, drift: (Math.random() - 0.5) * 0.006 });
   }
 
   window.addEventListener('resize', () => {
@@ -1987,20 +1920,21 @@
   function animate3D() {
     requestAnimationFrame(animate3D);
 
-    if (pulseIntensity > 0) {
-      pulseIntensity = Math.max(0, pulseIntensity - 0.035);
-    }
+    if (pulseIntensity > 0) pulseIntensity = Math.max(0, pulseIntensity - 0.035);
 
-    stars3d.rotation.y += 0.0004;
+    stars3d.rotation.y += 0.00035;
+    sparks3d.rotation.y += 0.0014;
+    sparks3d.position.y = Math.sin(Date.now() * 0.0012) * 0.18;
+
     bgPlanet.rotation.y += 0.0022;
-    bgRing.rotation.z -= 0.0012;
+    bgRing.rotation.z -= 0.0011;
 
     ring1.rotation.z += 0.015 + pulseIntensity * 0.04;
     ring2.rotation.z -= 0.02 - pulseIntensity * 0.03;
 
-    const domeScale = 1 + Math.sin(Date.now() * 0.005) * 0.08 + pulseIntensity * 0.35;
+    const domeScale = 1 + Math.sin(Date.now() * 0.005) * 0.08 + pulseIntensity * 0.36;
     dome.scale.set(domeScale, domeScale, domeScale);
-    coreLight.intensity = 1.5 + pulseIntensity * 3.5;
+    coreLight.intensity = 1.8 + pulseIntensity * 3.8;
 
     drones3d.forEach((d, idx) => {
       d.angle += d.speed * (1 + pulseIntensity * 1.8);
@@ -2009,7 +1943,9 @@
       const y = d.y + Math.sin(Date.now() * 0.003 + idx) * 0.15;
 
       d.group.position.set(x, y, z);
-      d.group.lookAt(0, y, 0);
+      const nextX = Math.cos(d.angle + 0.05) * d.radius;
+      const nextZ = Math.sin(d.angle + 0.05) * d.radius * 0.65;
+      d.group.lookAt(nextX, y, nextZ);
 
       d.beam.position.set(x, y - 1.55, z);
       d.beamMat.opacity = 0.22 + Math.abs(Math.sin(Date.now() * 0.006 + idx)) * 0.35 + pulseIntensity * 0.45;
@@ -2019,19 +1955,18 @@
       a.mesh.rotation.x += a.rotSpeed;
       a.mesh.rotation.y += a.rotSpeed * 0.8;
       a.mesh.position.x += a.drift;
-      if (a.mesh.position.x > 6.5) a.mesh.position.x = -6.5;
-      if (a.mesh.position.x < -6.5) a.mesh.position.x = 6.5;
+      if (a.mesh.position.x > 6.6) a.mesh.position.x = -6.6;
+      if (a.mesh.position.x < -6.6) a.mesh.position.x = 6.6;
     });
 
     crystalGroup.children.forEach((c, idx) => {
-      c.rotation.y += 0.012;
-      c.position.y = crystalCoords[idx][1] + Math.sin(Date.now() * 0.0025 + idx) * 0.06;
+      c.rotation.y += 0.009 * (idx % 2 === 0 ? 1 : -1);
+      c.position.y = crystalSpecs[idx][1] + Math.sin(Date.now() * 0.0025 + idx) * 0.05;
     });
 
-    // Лёгкий живой отклик камеры
     camera.position.x = Math.sin(Date.now() * 0.0005) * 0.35;
-    camera.position.y = 2.6 + Math.cos(Date.now() * 0.0004) * 0.15 + pulseIntensity * 0.12;
-    camera.lookAt(0, 0.25, 0);
+    camera.position.y = 2.4 + Math.cos(Date.now() * 0.0004) * 0.14 + pulseIntensity * 0.12;
+    camera.lookAt(0, 0.2, 0);
 
     renderer.render(scene, camera);
   }
