@@ -17,7 +17,6 @@
       --gold: #ffbe2e;
       --text-main: #ffffff;
       --text-muted: #9eb9ec;
-      --danger: #ff2e55;
       --success: #00e676;
     }
 
@@ -49,12 +48,12 @@
       height: 100%;
       max-height: 100dvh;
       overflow: hidden;
-      background-color: #040818;
+      background-color: #030614;
       background-image: var(--bg-art, url('./assets/bg-nebula.jpg'));
-      background-size: cover;
+      background-size: 100% 100%;
       background-position: center;
       background-repeat: no-repeat;
-      box-shadow: 0 0 40px rgba(0, 240, 255, 0.22);
+      box-shadow: 0 0 40px rgba(0, 240, 255, 0.2);
     }
 
     #fxCanvas {
@@ -66,462 +65,298 @@
       pointer-events: none;
     }
 
-    .scene-tint {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background: linear-gradient(180deg, rgba(2, 5, 16, 0.35) 0%, rgba(2, 5, 16, 0.08) 50%, rgba(2, 5, 16, 0.65) 100%);
-    }
-
-    .ui-layer {
+    /* Прозрачные зоны нажатия поверх нарисованных на картинке элементов */
+    .hotspot-layer {
       position: relative;
       z-index: 5;
+      width: 100%;
       height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: max(6px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
-      pointer-events: none;
-    }
-
-    .ui-layer > * { pointer-events: auto; }
-
-    .cyber-panel {
-      background: linear-gradient(180deg, rgba(11, 23, 56, 0.86) 0%, rgba(5, 11, 28, 0.92) 100%);
-      border: 1px solid rgba(0, 240, 255, 0.6);
-      box-shadow: 0 0 12px rgba(0, 240, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(5px);
-      clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px);
-    }
-
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
-    .profile-box {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 6px 3px 4px;
-      flex: 1.25;
-      min-width: 0;
-      cursor: pointer;
-    }
-
-    .avatar-circle {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 2px solid var(--cyan);
-      background: radial-gradient(circle at 35% 30%, #2a56a8, #070e22 80%);
-      box-shadow: 0 0 10px rgba(0, 240, 255, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .profile-meta { display: flex; flex-direction: column; min-width: 0; width: 100%; }
-    .profile-name {
-      font-size: 11.5px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      color: #fff;
-    }
-
-    .profile-sub {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 10px;
-      color: #ffe270;
-      font-weight: 700;
-    }
-
-    .xp-track {
-      flex: 1;
-      height: 4px;
-      background: rgba(255, 255, 255, 0.16);
-      border-radius: 2px;
-      overflow: hidden;
-    }
-
-    .xp-bar {
-      height: 100%;
-      width: 48%;
-      background: linear-gradient(90deg, #a855f7, #00f0ff);
-    }
-
-    .stat-pill {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 6px;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 10px;
-      font-weight: 700;
-    }
-
-    .stat-sub {
-      display: block;
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 9.5px;
-      color: #00e676;
-      line-height: 1;
-    }
-
-    .add-btn {
-      width: 16px;
-      height: 16px;
-      border-radius: 4px;
-      border: 1px solid rgba(160, 248, 255, 0.75);
-      background: linear-gradient(180deg, #38bdf8, #0369a1);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 900;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .gear-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 7px;
-      border: 1px solid rgba(0, 240, 255, 0.6);
-      background: rgba(7, 15, 36, 0.88);
-      color: var(--cyan);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .screen {
       display: none;
-      flex-direction: column;
-      justify-content: space-between;
-      flex: 1;
-      min-height: 0;
-      padding-top: 4px;
-      overflow: hidden;
     }
 
-    .screen.active { display: flex; }
-
-    .event-rank-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 6px;
-      flex-shrink: 0;
+    .hotspot-layer.active {
+      display: block;
     }
 
-    .cosmic-banner {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 8px;
-      border-color: rgba(184, 41, 255, 0.75);
-      box-shadow: 0 0 14px rgba(184, 41, 255, 0.32);
-      cursor: pointer;
-    }
-
-    .cosmic-orb {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 45% 45%, #fff, #00f0ff 35%, #b829ff 70%, #1c0538 100%);
-      animation: spin 4s linear infinite;
-      flex-shrink: 0;
-    }
-
-    .top-rank-box {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 8px;
-      border-color: rgba(255, 190, 46, 0.75);
-      cursor: pointer;
-    }
-
-    .mine-middle {
-      position: relative;
-      flex: 1;
-      min-height: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      pointer-events: none;
-    }
-
-    .left-rail {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      z-index: 6;
-      pointer-events: auto;
-    }
-
-    .rail-btn {
-      position: relative;
-      width: 96px;
-      padding: 5px 7px;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      cursor: pointer;
-      transition: transform 0.12s ease;
-    }
-
-    .rail-btn:active { transform: scale(0.95); }
-    .rail-btn span { font-size: 10.5px; font-weight: 700; line-height: 1.05; text-align: left; }
-
-    .alert-badge {
+    .zone {
       position: absolute;
-      top: -3px;
-      right: -2px;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: var(--danger);
-      color: #fff;
-      font-size: 9.5px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 8px var(--danger);
-    }
-
-    .bottom-stage {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      z-index: 6;
-      flex-shrink: 0;
-    }
-
-    .mine-action-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      position: relative;
-    }
-
-    .mine-cta {
-      flex: 1;
-      max-width: 220px;
-      height: 48px;
+      background: transparent;
       border: none;
       cursor: pointer;
-      position: relative;
-      background: linear-gradient(180deg, #fff099 0%, #ffaa00 52%, #b84b00 100%);
-      clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%);
-      box-shadow: 0 0 22px rgba(255, 170, 0, 0.72);
-      transition: transform 0.08s ease;
+      color: transparent;
     }
 
-    .mine-cta::before {
-      content: '';
+    /* Живые значения поверх нарисованных счётчиков */
+    .live-hud {
       position: absolute;
-      inset: 2.5px;
-      background: linear-gradient(180deg, #7a3e00 0%, #381800 80%);
-      clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%);
-    }
-
-    .mine-cta-inner {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
       font-family: 'Orbitron', sans-serif;
-      font-size: 20px;
       font-weight: 900;
-      letter-spacing: 1.5px;
-      color: #ffe37d;
-      text-shadow: 0 0 10px rgba(255, 180, 0, 0.9), 0 2px 3px #000;
+      pointer-events: none;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+      line-height: 1.05;
     }
 
-    .mine-cta:active { transform: scale(0.95); }
+    .hud-name {
+      top: 2.3%;
+      left: 20.5%;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 13px;
+      color: #ffffff;
+    }
 
-    .next-reward-box {
-      width: 84px;
-      padding: 4px 5px;
+    .hud-lvl {
+      top: 5.5%;
+      left: 20.5%;
+      font-size: 11px;
+      color: #ffe270;
+    }
+
+    .hud-xp-text {
+      top: 7.5%;
+      left: 33.5%;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 10.5px;
+      color: #d8e6ff;
+    }
+
+    .hud-neb {
+      top: 2.3%;
+      left: 47.5%;
+      font-size: 12.5px;
+      color: #ffffff;
+    }
+
+    .hud-rate {
+      top: 4.5%;
+      left: 47.5%;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 11px;
+      color: #00f0ff;
+    }
+
+    .hud-crystal {
+      top: 3.1%;
+      left: 74.2%;
+      font-size: 12px;
+      color: #f3c4ff;
+    }
+
+    .hud-event-timer {
+      top: 12.8%;
+      left: 22.8%;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 12px;
+      color: #ffd966;
+    }
+
+    .hud-rank {
+      top: 12.6%;
+      left: 82.8%;
+      font-size: 13px;
+      color: #ffbe2e;
+    }
+
+    .hud-reward-timer {
+      top: 72.7%;
+      right: 5.5%;
+      width: 21%;
       text-align: center;
-      cursor: pointer;
-      border-color: rgba(184, 41, 255, 0.75);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 12.5px;
+      color: #e9a8ff;
     }
 
-    .sub-meters-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
+    .hud-energy-val {
+      top: 85.7%;
+      left: 13.5%;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 13px;
+      color: #ffffff;
     }
 
-    .meter-card {
-      flex: 1;
-      padding: 4px 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      cursor: pointer;
+    .hud-energy-cd {
+      top: 88.2%;
+      left: 16.5%;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 10.5px;
+      color: #b7c9eb;
     }
 
-    .main-nav {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-      flex-shrink: 0;
+    .hud-boost-cd {
+      top: 88.2%;
+      left: 74.5%;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 11px;
+      color: #8eeeff;
     }
 
-    .nav-tab {
-      position: relative;
-      background: linear-gradient(180deg, rgba(12, 26, 64, 0.94), rgba(4, 9, 24, 0.98));
-      border: 1px solid rgba(0, 240, 255, 0.45);
-      border-radius: 9px;
-      padding: 5px 3px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      cursor: pointer;
-      color: var(--text-muted);
-    }
+    /* Точные зоны клика под элементы на картинке */
+    .z-profile { top: 1.5%; left: 2%; width: 39%; height: 8.5%; }
+    .z-neb-plus { top: 2%; left: 61.5%; width: 7.5%; height: 6.5%; }
+    .z-crys-plus { top: 2%; left: 84.5%; width: 7.5%; height: 6.5%; }
+    .z-settings { top: 1.5%; left: 92%; width: 7%; height: 7.5%; }
+    .z-event { top: 10.2%; left: 2%; width: 35%; height: 6.5%; }
+    .z-rank { top: 10.2%; left: 74.5%; width: 23.5%; height: 6.5%; }
 
-    .nav-tab.active {
-      background: linear-gradient(180deg, rgba(0, 240, 255, 0.34), rgba(29, 112, 255, 0.45));
-      border-color: var(--cyan);
-      color: #fff;
-      box-shadow: 0 0 14px rgba(0, 240, 255, 0.38);
-    }
+    .z-daily { top: 41.5%; left: 1.5%; width: 19%; height: 6.2%; }
+    .z-missions-side { top: 48.2%; left: 1.5%; width: 19%; height: 6.2%; }
+    .z-ach { top: 54.8%; left: 1.5%; width: 19%; height: 6.2%; }
+    .z-friends-side { top: 61.4%; left: 1.5%; width: 19%; height: 6.2%; }
+    .z-leader-side { top: 68%; left: 1.5%; width: 19%; height: 6.2%; }
 
-    .nav-tab span { font-size: 11px; font-weight: 700; }
+    .z-mine { top: 65.5%; left: 25.5%; width: 49%; height: 12%; }
+    .z-reward { top: 67.5%; left: 76%; width: 22%; height: 9.5%; }
+    .z-energy { top: 83.5%; left: 2%; width: 32%; height: 7.5%; }
+    .z-boost { top: 83.5%; left: 68%; width: 30%; height: 7.5%; }
+
+    .z-nav-mine { top: 91.5%; left: 1.5%; width: 23.5%; height: 8%; }
+    .z-nav-upgrade { top: 91.5%; left: 26%; width: 23.5%; height: 8%; }
+    .z-nav-explore { top: 91.5%; left: 50.5%; width: 23.5%; height: 8%; }
+    .z-nav-missions { top: 91.5%; left: 75%; width: 23.5%; height: 8%; }
 
     .floating-gain {
       position: absolute;
       font-family: 'Orbitron', sans-serif;
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 900;
       color: #ffe875;
-      text-shadow: 0 0 10px #ff7b00, 0 2px 4px #000;
+      text-shadow: 0 0 12px #ff7b00, 0 2px 4px #000;
       pointer-events: none;
-      z-index: 20;
+      z-index: 25;
       animation: floatGain 0.85s ease-out forwards;
     }
 
-    .screen-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; flex-shrink: 0; }
-    .back-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 7px;
+    /* Внутренние экраны поверх главного вида */
+    .sub-screen {
+      position: relative;
+      z-index: 8;
+      display: none;
+      flex-direction: column;
+      height: 100%;
+      padding: max(10px, env(safe-area-inset-top)) 10px max(12px, env(safe-area-inset-bottom));
+      background: rgba(4, 9, 24, 0.93);
+      backdrop-filter: blur(8px);
+    }
+
+    .sub-screen.open {
+      display: flex;
+    }
+
+    .panel-box {
+      background: linear-gradient(180deg, rgba(13, 27, 64, 0.92), rgba(6, 13, 33, 0.96));
       border: 1px solid rgba(0, 240, 255, 0.55);
-      background: rgba(8, 17, 42, 0.9);
+      border-radius: 12px;
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.2);
+    }
+
+    .screen-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+
+    .back-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 240, 255, 0.6);
+      background: rgba(9, 18, 44, 0.95);
       color: var(--cyan);
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 700;
       cursor: pointer;
     }
-    .screen-heading {
+
+    .screen-title {
       font-family: 'Orbitron', sans-serif;
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 900;
       text-align: center;
       text-shadow: 0 0 12px var(--cyan);
     }
-    .screen-sub { font-size: 11.5px; color: var(--text-muted); text-align: center; }
 
-    .boost-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; flex-shrink: 0; }
-    .boost-tile { padding: 6px; text-align: center; }
-    .boost-tile strong { font-family: 'Orbitron', sans-serif; font-size: 14px; color: var(--cyan); display: block; }
-    .stars-trigger {
-      margin-top: 4px;
+    .boost-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+
+    .boost-card {
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .boost-card strong {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 15px;
+      color: var(--cyan);
+      display: block;
+    }
+
+    .stars-btn {
+      margin-top: 5px;
       width: 100%;
-      padding: 4px;
-      border-radius: 6px;
+      padding: 5px;
+      border-radius: 7px;
       border: 1px solid var(--gold);
-      background: rgba(255, 190, 46, 0.2);
+      background: rgba(255, 190, 46, 0.22);
       color: #ffe270;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .list-scroll { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; }
-    .item-card { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; gap: 8px; flex-shrink: 0; }
-    .item-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 9px;
-      border: 1px solid rgba(0, 240, 255, 0.45);
-      background: rgba(8, 17, 42, 0.9);
+    .scroll-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-row {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 18px;
+      justify-content: space-between;
+      padding: 9px 11px;
+      gap: 10px;
       flex-shrink: 0;
     }
-    .item-body { flex: 1; min-width: 0; }
-    .item-title { font-size: 13.5px; font-weight: 700; }
-    .item-desc { font-size: 11.5px; color: var(--text-muted); }
 
-    .buy-btn {
-      min-width: 82px;
-      padding: 5px 8px;
-      border-radius: 7px;
-      border: 1px solid rgba(205, 105, 255, 0.9);
-      background: linear-gradient(180deg, #b038ff, #590ec2);
-      color: #fff;
-      font-weight: 700;
-      font-size: 11.5px;
-      cursor: pointer;
-    }
-    .buy-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .tabs-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 7px; flex-shrink: 0; }
-    .tab-chip {
-      padding: 6px 4px;
-      border-radius: 7px;
-      border: 1px solid rgba(0, 240, 255, 0.4);
-      background: rgba(8, 17, 42, 0.88);
-      color: var(--text-muted);
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .tab-chip.active { border-color: var(--cyan); background: rgba(0, 240, 255, 0.28); color: #fff; }
-
-    .bar-track { height: 5px; background: rgba(255, 255, 255, 0.14); border-radius: 3px; overflow: hidden; margin-top: 4px; }
-    .bar-fill { height: 100%; background: linear-gradient(90deg, #00f0ff, #3b82f6); }
-
-    .action-chip {
-      padding: 6px 10px;
-      border-radius: 7px;
+    .action-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
       border: 1px solid var(--cyan);
       background: linear-gradient(180deg, #00b0ff, #0055ff);
       color: #fff;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
-    .action-chip.claim { border-color: var(--gold); background: linear-gradient(180deg, #ffd200, #f7971e); color: #1a0d00; }
-    .action-chip.done { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.2); color: var(--success); }
 
-    .modal-wrap {
+    .action-btn.gold {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, #ffd200, #f7971e);
+      color: #1a0d00;
+    }
+
+    .action-btn.done {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: var(--success);
+    }
+
+    .action-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .modal-backdrop {
       position: absolute;
       inset: 0;
       background: rgba(2, 5, 15, 0.84);
@@ -532,25 +367,50 @@
       justify-content: center;
       padding: 16px;
     }
-    .modal-wrap.open { display: flex; }
-    .modal-box { width: 100%; max-width: 340px; padding: 15px; text-align: center; }
-    .modal-box h3 { font-family: 'Orbitron', sans-serif; font-size: 16px; color: var(--cyan); margin-bottom: 8px; }
 
-    .lang-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 340px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .modal-card h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 16px;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+
+    .lang-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+
     .lang-btn {
       padding: 8px;
-      border-radius: 7px;
+      border-radius: 8px;
       border: 1px solid rgba(0, 240, 255, 0.45);
       background: rgba(255, 255, 255, 0.05);
       color: #fff;
       font-weight: 700;
       cursor: pointer;
     }
-    .lang-btn.active { border-color: var(--cyan); background: rgba(0, 240, 255, 0.26); }
 
-    .toast-note {
+    .lang-btn.active {
+      border-color: var(--cyan);
+      background: rgba(0, 240, 255, 0.25);
+    }
+
+    .toast {
       position: absolute;
-      top: 52px;
+      top: 10%;
       left: 50%;
       transform: translateX(-50%) translateY(-16px);
       background: rgba(8, 18, 45, 0.96);
@@ -566,241 +426,128 @@
       transition: all 0.22s ease;
       white-space: nowrap;
     }
-    .toast-note.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    @keyframes spin { to { transform: rotate(360deg); } }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     @keyframes floatGain {
       0% { opacity: 1; transform: translateY(0) scale(1); }
-      100% { opacity: 0; transform: translateY(-72px) scale(1.22); }
+      100% { opacity: 0; transform: translateY(-75px) scale(1.22); }
     }
   </style>
 </head>
 <body>
 <div id="app">
-  <div class="scene-tint"></div>
   <canvas id="fxCanvas"></canvas>
-  <div id="toast" class="toast-note"></div>
+  <div id="toast" class="toast"></div>
 
-  <div class="ui-layer">
-    <div class="top-bar">
-      <div class="cyber-panel profile-box" onclick="openWalletModal()">
-        <div class="avatar-circle">👨‍🚀</div>
-        <div class="profile-meta">
-          <div class="profile-name" id="playerName">TopTap</div>
-          <div class="profile-sub">
-            <span id="playerLvl">Lv.12</span>
-            <div class="xp-track"><div class="xp-bar" id="xpBar"></div></div>
-            <span id="xpText">478/1,000</span>
-          </div>
-        </div>
-      </div>
+  <!-- Главный экран поверх картинки 1000170907_2.png -->
+  <div id="mainScreen" class="hotspot-layer active">
+    <div class="live-hud hud-name" id="hudName">TopTap</div>
+    <div class="live-hud hud-lvl" id="hudLvl">Lv.12</div>
+    <div class="live-hud hud-xp-text" id="hudXp">478 / 1,000</div>
+    <div class="live-hud hud-neb" id="hudNeb">24,680</div>
+    <div class="live-hud hud-rate" id="hudRate">+246/h</div>
+    <div class="live-hud hud-crystal" id="hudCrystal">2.5K</div>
+    <div class="live-hud hud-event-timer" id="hudEventTimer">12h 34m</div>
+    <div class="live-hud hud-rank">#47</div>
+    <div class="live-hud hud-reward-timer" id="hudRewardTimer">2h 34m</div>
+    <div class="live-hud hud-energy-val" id="hudEnergy">85 / 100</div>
+    <div class="live-hud hud-energy-cd" id="hudEnergyCd">+1 in 00:12:34</div>
+    <div class="live-hud hud-boost-cd" id="hudBoostCd">00:45:12</div>
 
-      <div class="cyber-panel stat-pill">
-        <span style="color:var(--gold); font-size:14px;">🪙</span>
-        <div>
-          <span id="nebBalance">24,680</span>
-          <span class="stat-sub">+<span id="incomeRate">246</span>/h</span>
-        </div>
-        <button class="add-btn" onclick="openScreen('upgrade')">+</button>
-      </div>
+    <button class="zone z-profile" onclick="openWalletModal()">Profile</button>
+    <button class="zone z-neb-plus" onclick="openSubScreen('upgrade')">+NEB</button>
+    <button class="zone z-crys-plus" onclick="openSubScreen('explore')">+Crystal</button>
+    <button class="zone z-settings" onclick="openSettings()">Settings</button>
+    <button class="zone z-event" onclick="watchRichAdsBoost()">Event</button>
+    <button class="zone z-rank" onclick="showToast(t('topToast'))">Top 100</button>
 
-      <div class="cyber-panel stat-pill">
-        <span style="color:#e879f9; font-size:13px;">💎</span>
-        <span id="crystalCompact">2.5K</span>
-        <button class="add-btn" onclick="openScreen('explore')">+</button>
-      </div>
+    <button class="zone z-daily" onclick="openDailyModal()">Daily</button>
+    <button class="zone z-missions-side" onclick="openSubScreen('missions')">Missions</button>
+    <button class="zone z-ach" onclick="showToast(t('achToast'))">Achievements</button>
+    <button class="zone z-friends-side" onclick="openSubScreen('friends')">Friends</button>
+    <button class="zone z-leader-side" onclick="showToast(t('topToast'))">Leaderboard</button>
 
-      <button class="gear-btn" onclick="openSettings()" aria-label="Settings">⚙️</button>
+    <button class="zone z-mine" onclick="handleManualMine(event)">MINE</button>
+    <button class="zone z-reward" onclick="watchRichAdsChest()">Next Reward</button>
+    <button class="zone z-energy" onclick="refillEnergyAd()">Energy</button>
+    <button class="zone z-boost" onclick="watchRichAdsBoost()">Boost x2</button>
+
+    <button class="zone z-nav-mine" onclick="closeSubScreens()">Mine</button>
+    <button class="zone z-nav-upgrade" onclick="openSubScreen('upgrade')">Upgrade</button>
+    <button class="zone z-nav-explore" onclick="openSubScreen('explore')">Explore</button>
+    <button class="zone z-nav-missions" onclick="openSubScreen('missions')">Missions</button>
+  </div>
+
+  <!-- Экран улучшений -->
+  <div id="sub-upgrade" class="sub-screen">
+    <div class="screen-top">
+      <button class="back-btn" onclick="closeSubScreens()">‹</button>
+      <div class="screen-title" data-i18n="upgradeTitle">UPGRADE</div>
+      <div style="width:34px"></div>
     </div>
-
-    <div id="screen-mine" class="screen active">
-      <div class="event-rank-row">
-        <div class="cyber-panel cosmic-banner" onclick="watchRichAdsBoost()">
-          <div class="cosmic-orb"></div>
-          <div>
-            <div style="font-size:11.5px; font-weight:700; color:#f3d2ff;" data-i18n="cosmicEvent">Cosmic Event</div>
-            <div style="font-size:10.5px; color:var(--gold); font-weight:700;">
-              <span data-i18n="endsIn">Ends in:</span> <span id="eventTimer">12h 34m</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="cyber-panel top-rank-box" onclick="showToast(t('topToast'))">
-          <span style="font-size:17px;">🏆</span>
-          <div style="font-size:10px; color:var(--text-muted); line-height:1.1;">
-            <span>Top 100</span>
-            <strong style="display:block; font-family:'Orbitron'; font-size:12.5px; color:var(--gold);">#47</strong>
-          </div>
-        </div>
+    <div class="boost-row">
+      <div class="panel-box boost-card">
+        <strong>x8</strong>
+        <button class="stars-btn" onclick="prepareStarsBoost('x8')">⭐ 100 Stars</button>
       </div>
-
-      <div class="mine-middle">
-        <div class="left-rail">
-          <div class="cyber-panel rail-btn" onclick="openDailyModal()">
-            <span class="alert-badge" id="dailyBadge">!</span>
-            <span>🎁</span>
-            <span data-i18n="dailyRewards">Daily Rewards</span>
-          </div>
-
-          <div class="cyber-panel rail-btn" onclick="openScreen('missions')">
-            <span class="alert-badge" id="missionsBadge">!</span>
-            <span>📋</span>
-            <span data-i18n="missions">Missions</span>
-          </div>
-
-          <div class="cyber-panel rail-btn" onclick="showToast(t('achToast'))">
-            <span>⭐</span>
-            <span data-i18n="achievements">Achievements</span>
-          </div>
-
-          <div class="cyber-panel rail-btn" onclick="openScreen('friends')">
-            <span>👥</span>
-            <span data-i18n="friends">Friends</span>
-          </div>
-
-          <div class="cyber-panel rail-btn" onclick="showToast(t('topToast'))">
-            <span>🏅</span>
-            <span data-i18n="leaderboard">Leaderboard</span>
-          </div>
-        </div>
+      <div class="panel-box boost-card">
+        <strong>x13</strong>
+        <button class="stars-btn" onclick="prepareStarsBoost('x13')">⭐ 250 Stars</button>
       </div>
-
-      <div class="bottom-stage">
-        <div class="mine-action-row">
-          <button class="mine-cta" onclick="handleManualMine(event)">
-            <div class="mine-cta-inner">
-              <span>⛏️</span>
-              <span data-i18n="mineBtn">MINE</span>
-            </div>
-          </button>
-
-          <div class="cyber-panel next-reward-box" onclick="watchRichAdsChest()">
-            <div style="font-size:9.5px; color:var(--text-muted);" data-i18n="nextReward">Next Reward:</div>
-            <div style="font-size:11px; font-weight:700; color:#e9a8ff;" id="chestTimer">2h 34m</div>
-          </div>
-        </div>
-
-        <div class="sub-meters-row">
-          <div class="cyber-panel meter-card" onclick="refillEnergyAd()">
-            <div>
-              <div style="font-size:11px; font-weight:700; color:var(--gold);">⚡ <span data-i18n="energyLbl">Energy</span> <span id="energyVal">85 / 100</span></div>
-              <div style="font-size:9.5px; color:var(--text-muted);">+1 in <span id="energyTimer">00:12:34</span></div>
-            </div>
-            <span class="add-btn">+</span>
-          </div>
-
-          <div class="cyber-panel meter-card" onclick="watchRichAdsBoost()">
-            <div>
-              <div style="font-size:11px; font-weight:700; color:var(--cyan);">🚀 <span data-i18n="boostLbl">Boost</span> x2</div>
-              <div style="font-size:9.5px; color:var(--text-muted);" id="boostTimer">00:45:12</div>
-            </div>
-            <span style="color:var(--cyan); font-weight:900;">▶</span>
-          </div>
-        </div>
+      <div class="panel-box boost-card">
+        <strong>x20</strong>
+        <button class="stars-btn" onclick="prepareStarsBoost('x20')">⭐ 500 Stars</button>
       </div>
     </div>
+    <div class="scroll-list" id="upgradeList"></div>
+  </div>
 
-    <div id="screen-upgrade" class="screen">
-      <div class="screen-top">
-        <button class="back-btn" onclick="openScreen('mine')">‹</button>
-        <div>
-          <div class="screen-heading" data-i18n="upgradeTitle">UPGRADE</div>
-          <div class="screen-sub" data-i18n="upgradeSub">Boost your mining power!</div>
-        </div>
-        <div style="width:32px"></div>
-      </div>
-
-      <div class="boost-grid">
-        <div class="cyber-panel boost-tile">
-          <strong>x8</strong>
-          <button class="stars-trigger" onclick="prepareStarsBoost('x8')">⭐ 100 Stars</button>
-        </div>
-        <div class="cyber-panel boost-tile">
-          <strong>x13</strong>
-          <button class="stars-trigger" onclick="prepareStarsBoost('x13')">⭐ 250 Stars</button>
-        </div>
-        <div class="cyber-panel boost-tile">
-          <strong>x20</strong>
-          <button class="stars-trigger" onclick="prepareStarsBoost('x20')">⭐ 500 Stars</button>
-        </div>
-      </div>
-
-      <div class="list-scroll" id="upgradeList"></div>
+  <!-- Экран исследований -->
+  <div id="sub-explore" class="sub-screen">
+    <div class="screen-top">
+      <button class="back-btn" onclick="closeSubScreens()">‹</button>
+      <div class="screen-title" data-i18n="exploreTitle">EXPLORE</div>
+      <div style="width:34px"></div>
     </div>
-
-    <div id="screen-explore" class="screen">
-      <div class="screen-top">
-        <button class="back-btn" onclick="openScreen('mine')">‹</button>
-        <div>
-          <div class="screen-heading" data-i18n="exploreTitle">EXPLORE</div>
-          <div class="screen-sub" data-i18n="exploreSub">Discover new planets and rare resources!</div>
-        </div>
-        <div style="width:32px"></div>
-      </div>
-
-      <div class="cyber-panel" style="padding:14px; text-align:center; margin:auto 0;">
-        <div style="font-size:44px; margin-bottom:6px;">🪐</div>
-        <div style="font-family:'Orbitron'; font-size:15px;">Nebula Prime</div>
-        <div style="font-size:12.5px; color:var(--gold); margin:4px 0 10px;"><span data-i18n="rewardLabel">Reward:</span> 3,500 – 7,000 NEB</div>
-        <button class="action-chip claim" style="width:100%;" id="expeditionBtn" onclick="handleExpedition()">Start Expedition • 2h</button>
-      </div>
-    </div>
-
-    <div id="screen-missions" class="screen">
-      <div class="screen-top">
-        <button class="back-btn" onclick="openScreen('mine')">‹</button>
-        <div class="screen-heading" data-i18n="missionsTitle">MISSIONS</div>
-        <div style="width:32px"></div>
-      </div>
-
-      <div class="tabs-bar">
-        <button class="tab-chip active" onclick="switchMissionTab('daily', this)" data-i18n="tabDaily">Daily</button>
-        <button class="tab-chip" onclick="switchMissionTab('weekly', this)" data-i18n="tabWeekly">Weekly</button>
-        <button class="tab-chip" onclick="switchMissionTab('special', this)" data-i18n="tabSpecial">Special</button>
-      </div>
-
-      <div class="list-scroll" id="missionsList"></div>
-    </div>
-
-    <div id="screen-friends" class="screen">
-      <div class="screen-top">
-        <button class="back-btn" onclick="openScreen('mine')">‹</button>
-        <div class="screen-heading" data-i18n="friendsTitle">FRIENDS</div>
-        <div style="width:32px"></div>
-      </div>
-
-      <div class="cyber-panel" style="padding:14px; text-align:center; margin-bottom:8px;">
-        <div style="font-size:12.5px; color:var(--text-muted);" data-i18n="invitedLbl">Invited pilots:</div>
-        <div style="font-family:'Orbitron'; font-size:24px; color:var(--cyan); margin:4px 0 10px;" id="friendsCount">0</div>
-        <button class="action-chip" style="width:100%;" onclick="inviteFriend()" data-i18n="inviteBtn">Invite a friend (+2,000 NEB)</button>
-      </div>
-
-      <div class="list-scroll" id="friendsList"></div>
-    </div>
-
-    <div class="main-nav">
-      <button class="nav-tab active" data-nav="mine" onclick="openScreen('mine')">
-        <span>⛏️</span>
-        <span data-i18n="navMine">Mine</span>
-      </button>
-      <button class="nav-tab" data-nav="upgrade" onclick="openScreen('upgrade')">
-        <span class="alert-badge">!</span>
-        <span>📈</span>
-        <span data-i18n="navUpgrade">Upgrade</span>
-      </button>
-      <button class="nav-tab" data-nav="explore" onclick="openScreen('explore')">
-        <span>🪐</span>
-        <span data-i18n="navExplore">Explore</span>
-      </button>
-      <button class="nav-tab" data-nav="missions" onclick="openScreen('missions')">
-        <span>📋</span>
-        <span data-i18n="missions">Missions</span>
-      </button>
+    <div class="panel-box" style="padding:18px; text-align:center; margin:auto 0;">
+      <div style="font-size:46px; margin-bottom:8px;">🪐</div>
+      <div style="font-family:'Orbitron'; font-size:16px;">Nebula Prime</div>
+      <div style="font-size:13px; color:var(--gold); margin:6px 0 14px;">3,500 – 7,000 NEB</div>
+      <button class="action-btn gold" style="width:100%;" id="expBtn" onclick="handleExpedition()">Start Expedition • 2h</button>
     </div>
   </div>
 
-  <div class="modal-wrap" id="modalWrap" onclick="closeModal()">
-    <div class="cyber-panel modal-box" id="modalBox" onclick="event.stopPropagation()"></div>
+  <!-- Экран миссий -->
+  <div id="sub-missions" class="sub-screen">
+    <div class="screen-top">
+      <button class="back-btn" onclick="closeSubScreens()">‹</button>
+      <div class="screen-title" data-i18n="missionsTitle">MISSIONS</div>
+      <div style="width:34px"></div>
+    </div>
+    <div class="scroll-list" id="missionsList"></div>
+  </div>
+
+  <!-- Экран друзей -->
+  <div id="sub-friends" class="sub-screen">
+    <div class="screen-top">
+      <button class="back-btn" onclick="closeSubScreens()">‹</button>
+      <div class="screen-title" data-i18n="friendsTitle">FRIENDS</div>
+      <div style="width:34px"></div>
+    </div>
+    <div class="panel-box" style="padding:16px; text-align:center; margin-bottom:10px;">
+      <div style="font-size:13px; color:var(--text-muted);" data-i18n="invitedLbl">Invited pilots:</div>
+      <div style="font-family:'Orbitron'; font-size:26px; color:var(--cyan); margin:6px 0 12px;" id="friendsTotal">0</div>
+      <button class="action-btn" style="width:100%;" onclick="inviteFriend()" data-i18n="inviteBtn">Invite a friend (+2,000 NEB)</button>
+    </div>
+    <div class="scroll-list" id="friendsList"></div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal()">
+    <div class="panel-box modal-card" id="modalCard" onclick="event.stopPropagation()"></div>
   </div>
 </div>
 
@@ -811,42 +558,22 @@
 
   document.getElementById("app").style.setProperty("--bg-art", `url('${BG_ART_URL}')`);
 
-  // Юзернеймы, название проекта NEBULA и валюта NEB не переводятся
+  // Имена игроков, название проекта NEBULA и валюта NEB не переводятся
   const I18N = {
     ru: {
-      cosmicEvent: "Космическое событие",
-      endsIn: "До конца:",
-      dailyRewards: "Ежедневные награды",
-      missions: "Миссии",
-      achievements: "Достижения",
-      friends: "Друзья",
-      leaderboard: "Рейтинг",
-      mineBtn: "MINE",
-      nextReward: "Награда:",
-      energyLbl: "Энергия",
-      boostLbl: "Буст",
       upgradeTitle: "УЛУЧШЕНИЯ",
-      upgradeSub: "Усиль мощность добычи станции!",
-      upgradeBtn: "Улучшить",
-      starsLater: "Оплату бустов через Telegram Stars подключим на следующем шаге!",
       exploreTitle: "ИССЛЕДОВАНИЕ",
-      exploreSub: "Открывай новые планеты и редкие ресурсы!",
-      rewardLabel: "Награда:",
-      startExp: "Начать экспедицию • 2ч",
-      claimExp: "Забрать награду!",
       missionsTitle: "МИССИИ",
-      tabDaily: "Ежедневные",
-      tabWeekly: "Недельные",
-      tabSpecial: "Особые",
-      goBtn: "Вперёд",
-      claimBtn: "Забрать",
-      doneBtn: "Готово",
       friendsTitle: "ДРУЗЬЯ",
       invitedLbl: "Приглашено пилотов:",
       inviteBtn: "Пригласить друга (+2,000 NEB)",
-      navMine: "Mine",
-      navUpgrade: "Upgrade",
-      navExplore: "Explore",
+      upgradeBtn: "Улучшить",
+      startExp: "Начать экспедицию • 2ч",
+      claimExp: "Забрать награду!",
+      goBtn: "Вперёд",
+      claimBtn: "Забрать",
+      doneBtn: "Готово",
+      starsLater: "Оплату бустов через Telegram Stars подключим на следующем шаге!",
       settingsTitle: "НАСТРОЙКИ NEBULA",
       langLabel: "Язык интерфейса",
       walletSection: "TON Connect / Tonkeeper",
@@ -856,55 +583,32 @@
       dailyTitle: "ЕЖЕДНЕВНЫЙ БОНУС",
       dailyClaimed: "+1,000 NEB начислено!",
       topToast: "Ты на #47 месте в рейтинге NEBULA!",
-      achToast: "Достижения NEBULA активны!",
+      achToast: "Достижения NEBULA открыты!",
       notEnough: "Недостаточно NEB!",
       noEnergy: "Недостаточно энергии!",
       adReward: "RichAds бонус: +500 NEB!",
       inviteToast: "Приглашение отправлено! +2,000 NEB",
       upg_drone: "Mining Drone",
-      upg_drone_d: "+100% скорость добычи",
       upg_core: "Energy Core",
-      upg_core_d: "+80% мощность импульса",
       upg_scanner: "Quantum Scanner",
-      upg_scanner_d: "Поиск редких кристаллов",
       m_mine_50: "Сделай 50 импульсов добычи",
       m_upg_1: "Улучши любой модуль",
       m_inv_2: "Пригласи 2 друзей"
     },
     en: {
-      cosmicEvent: "Cosmic Event",
-      endsIn: "Ends in:",
-      dailyRewards: "Daily Rewards",
-      missions: "Missions",
-      achievements: "Achievements",
-      friends: "Friends",
-      leaderboard: "Leaderboard",
-      mineBtn: "MINE",
-      nextReward: "Next Reward:",
-      energyLbl: "Energy",
-      boostLbl: "Boost",
       upgradeTitle: "UPGRADE",
-      upgradeSub: "Boost your mining power!",
-      upgradeBtn: "Upgrade",
-      starsLater: "Telegram Stars boost payments will be wired up in the next step!",
       exploreTitle: "EXPLORE",
-      exploreSub: "Discover new planets and rare resources!",
-      rewardLabel: "Reward:",
-      startExp: "Start Expedition • 2h",
-      claimExp: "Claim Reward!",
       missionsTitle: "MISSIONS",
-      tabDaily: "Daily",
-      tabWeekly: "Weekly",
-      tabSpecial: "Special",
-      goBtn: "Go",
-      claimBtn: "Claim",
-      doneBtn: "Done",
       friendsTitle: "FRIENDS",
       invitedLbl: "Invited pilots:",
       inviteBtn: "Invite a friend (+2,000 NEB)",
-      navMine: "Mine",
-      navUpgrade: "Upgrade",
-      navExplore: "Explore",
+      upgradeBtn: "Upgrade",
+      startExp: "Start Expedition • 2h",
+      claimExp: "Claim Reward!",
+      goBtn: "Go",
+      claimBtn: "Claim",
+      doneBtn: "Done",
+      starsLater: "Telegram Stars boost payments will be wired up in the next step!",
       settingsTitle: "NEBULA SETTINGS",
       langLabel: "Interface Language",
       walletSection: "TON Connect / Tonkeeper",
@@ -914,17 +618,14 @@
       dailyTitle: "DAILY REWARD",
       dailyClaimed: "+1,000 NEB claimed!",
       topToast: "You are #47 on the NEBULA leaderboard!",
-      achToast: "NEBULA achievements active!",
+      achToast: "NEBULA achievements unlocked!",
       notEnough: "Not enough NEB!",
       noEnergy: "Not enough energy!",
       adReward: "RichAds reward: +500 NEB!",
       inviteToast: "Invite sent! +2,000 NEB",
       upg_drone: "Mining Drone",
-      upg_drone_d: "+100% mining speed",
       upg_core: "Energy Core",
-      upg_core_d: "+80% pulse power",
       upg_scanner: "Quantum Scanner",
-      upg_scanner_d: "Find rare resources",
       m_mine_50: "Perform 50 mine pulses",
       m_upg_1: "Upgrade any module",
       m_inv_2: "Invite 2 friends"
@@ -948,15 +649,14 @@
     upgradesCount: 0,
     expeditionEnd: null,
     upgrades: [
-      { id: 'drone', level: 5, baseCost: 500, inc: 45, tap: 5, icon: '🛸' },
-      { id: 'core', level: 4, baseCost: 450, inc: 35, tap: 8, icon: '⚡' },
-      { id: 'scanner', level: 3, baseCost: 400, inc: 25, tap: 4, icon: '📡' }
+      { id: 'drone', level: 5, baseCost: 500, inc: 45, tap: 5 },
+      { id: 'core', level: 4, baseCost: 450, inc: 35, tap: 8 },
+      { id: 'scanner', level: 3, baseCost: 400, inc: 25, tap: 4 }
     ],
     claimed: {}
   };
 
-  let state = JSON.parse(localStorage.getItem('nebula_art_save_v1')) || defaultState;
-  let currentTab = 'daily';
+  let state = JSON.parse(localStorage.getItem('nebula_exact_v1')) || defaultState;
   let walletAddr = null;
   let burstPower = 0;
 
@@ -966,11 +666,11 @@
     tg.ready();
     tg.expand();
     const u = tg.initDataUnsafe?.user;
-    if (u) document.getElementById('playerName').textContent = u.username ? `@${u.username}` : u.first_name;
+    if (u) document.getElementById('hudName').textContent = u.username ? `@${u.username}` : u.first_name;
   }
 
   function saveState() {
-    localStorage.setItem('nebula_art_save_v1', JSON.stringify(state));
+    localStorage.setItem('nebula_exact_v1', JSON.stringify(state));
     if (FIREBASE_DB_URL) {
       fetch(`${FIREBASE_DB_URL.replace(/\/$/, '')}/players/${playerId}.json`, {
         method: 'PATCH',
@@ -986,9 +686,7 @@
       manifestUrl: MANIFEST_URL,
       actionsConfiguration: { twaReturnUrl: 'https://t.me' }
     });
-    tonUI.onStatusChange(w => {
-      walletAddr = w?.account?.address || null;
-    });
+    tonUI.onStatusChange(w => { walletAddr = w?.account?.address || null; });
   }
 
   async function connectTonkeeper() {
@@ -1001,15 +699,15 @@
     if (tonUI && walletAddr) { await tonUI.disconnect(); closeModal(); }
   }
 
-  function runRichAdsReward(rewardFn, msgKey) {
+  function runRichAdsReward(fn, msgKey) {
     if (typeof window.RichAdsShowRewarded === 'function') {
       window.RichAdsShowRewarded({
-        onReward: () => { rewardFn(); showToast(t(msgKey)); renderAll(); saveState(); },
-        onError: () => { rewardFn(); showToast(t(msgKey)); renderAll(); saveState(); }
+        onReward: () => { fn(); showToast(t(msgKey)); renderAll(); saveState(); },
+        onError: () => { fn(); showToast(t(msgKey)); renderAll(); saveState(); }
       });
       return;
     }
-    rewardFn();
+    fn();
     showToast(t(msgKey));
     renderAll();
     saveState();
@@ -1027,7 +725,7 @@
     });
     renderUpgrades();
     renderMissions();
-    updateExpeditionText();
+    updateExpBtn();
   }
 
   function setLanguage(l) {
@@ -1037,13 +735,16 @@
     openSettings();
   }
 
-  function openScreen(name) {
-    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    document.getElementById(`screen-${name}`).classList.add('active');
-    document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.getAttribute('data-nav') === name));
+  function openSubScreen(name) {
+    document.querySelectorAll('.sub-screen').forEach(s => s.classList.remove('open'));
+    document.getElementById(`sub-${name}`).classList.add('open');
     if (name === 'upgrade') renderUpgrades();
     if (name === 'missions') renderMissions();
     if (name === 'friends') renderFriends();
+  }
+
+  function closeSubScreens() {
+    document.querySelectorAll('.sub-screen').forEach(s => s.classList.remove('open'));
   }
 
   function formatCompact(n) {
@@ -1052,15 +753,13 @@
   }
 
   function renderAll() {
-    document.getElementById('nebBalance').textContent = Math.floor(state.neb).toLocaleString('en-US');
-    document.getElementById('crystalCompact').textContent = formatCompact(state.crystals);
-    document.getElementById('incomeRate').textContent = state.incomeRate;
-    document.getElementById('playerLvl').textContent = `Lv.${state.level}`;
-    document.getElementById('xpText').textContent = `${Math.floor(state.xp)}/${state.xpNext}`;
-    document.getElementById('xpBar').style.width = `${Math.min(100, (state.xp / state.xpNext) * 100)}%`;
-    document.getElementById('energyVal').textContent = `${state.energy} / ${state.maxEnergy}`;
-    document.getElementById('friendsCount').textContent = state.friends;
-    document.getElementById('dailyBadge').style.display = state.dailyClaimed ? 'none' : 'flex';
+    document.getElementById('hudNeb').textContent = Math.floor(state.neb).toLocaleString('en-US');
+    document.getElementById('hudRate').textContent = `+${state.incomeRate}/h`;
+    document.getElementById('hudCrystal').textContent = formatCompact(state.crystals);
+    document.getElementById('hudLvl').textContent = `Lv.${state.level}`;
+    document.getElementById('hudXp').textContent = `${Math.floor(state.xp)} / ${state.xpNext}`;
+    document.getElementById('hudEnergy').textContent = `${state.energy} / ${state.maxEnergy}`;
+    document.getElementById('friendsTotal').textContent = state.friends;
   }
 
   function handleManualMine(e) {
@@ -1073,8 +772,8 @@
     if (state.xp >= state.xpNext) { state.xp -= state.xpNext; state.level += 1; }
 
     const rect = document.getElementById('app').getBoundingClientRect();
-    const x = (e.clientX ? e.clientX - rect.left : rect.width / 2) + (Math.random() * 36 - 18);
-    const y = (e.clientY ? e.clientY - rect.top : rect.height * 0.7) - 18;
+    const x = (e.clientX ? e.clientX - rect.left : rect.width * 0.5) + (Math.random() * 30 - 15);
+    const y = (e.clientY ? e.clientY - rect.top : rect.height * 0.68) - 14;
 
     const el = document.createElement('div');
     el.className = 'floating-gain';
@@ -1097,19 +796,18 @@
     box.innerHTML = '';
     state.upgrades.forEach(u => {
       const cost = getCost(u);
-      const card = document.createElement('div');
-      card.className = 'cyber-panel item-card';
-      card.innerHTML = `
-        <div class="item-icon">${u.icon}</div>
-        <div class="item-body">
-          <div class="item-title">${t('upg_' + u.id)} <span style="color:var(--gold); font-size:11.5px;">Lv.${u.level}</span></div>
-          <div class="item-desc">${t('upg_' + u.id + '_d')}</div>
+      const row = document.createElement('div');
+      row.className = 'panel-box card-row';
+      row.innerHTML = `
+        <div>
+          <div style="font-weight:700; font-size:14px;">${t('upg_' + u.id)} <span style="color:var(--gold);">Lv.${u.level}</span></div>
+          <div style="font-size:11.5px; color:var(--text-muted);">+${u.inc}/h • +${u.tap * 2} MINE</div>
         </div>
-        <button class="buy-btn" ${state.neb >= cost ? '' : 'disabled'} onclick="buyUpgrade('${u.id}')">
-          🪙 ${cost.toLocaleString('en-US')}<br>${t('upgradeBtn')}
+        <button class="action-btn" ${state.neb >= cost ? '' : 'disabled'} onclick="buyUpgrade('${u.id}')">
+          🪙 ${cost.toLocaleString('en-US')} • ${t('upgradeBtn')}
         </button>
       `;
-      box.appendChild(card);
+      box.appendChild(row);
     });
   }
 
@@ -1133,7 +831,7 @@
     if (!state.expeditionEnd) {
       state.expeditionEnd = now + 2 * 3600 * 1000;
       saveState();
-      updateExpeditionText();
+      updateExpBtn();
       return;
     }
     if (now >= state.expeditionEnd) {
@@ -1144,12 +842,12 @@
       showToast(`+${reward.toLocaleString('en-US')} NEB & +15 💎`);
       renderAll();
       saveState();
-      updateExpeditionText();
+      updateExpBtn();
     }
   }
 
-  function updateExpeditionText() {
-    const btn = document.getElementById('expeditionBtn');
+  function updateExpBtn() {
+    const btn = document.getElementById('expBtn');
     if (!state.expeditionEnd) {
       btn.textContent = t('startExp');
       return;
@@ -1158,49 +856,27 @@
     btn.textContent = left === 0 ? t('claimExp') : `${Math.floor(left / 60)}m ${left % 60}s`;
   }
 
-  function getMissions() {
-    return {
-      daily: [
-        { id: 'd1', k: 'm_mine_50', cur: Math.min(50, state.taps), tgt: 50, rew: 1000, scr: 'mine' },
-        { id: 'd2', k: 'm_upg_1', cur: Math.min(1, state.upgradesCount), tgt: 1, rew: 1500, scr: 'upgrade' },
-        { id: 'd3', k: 'm_inv_2', cur: Math.min(2, state.friends), tgt: 2, rew: 2000, scr: 'friends' }
-      ],
-      weekly: [
-        { id: 'w1', k: 'm_mine_50', cur: Math.min(50, state.taps), tgt: 50, rew: 5000, scr: 'mine' }
-      ],
-      special: [
-        { id: 's1', k: 'm_upg_1', cur: Math.min(1, state.upgradesCount), tgt: 1, rew: 8000, scr: 'upgrade' }
-      ]
-    };
-  }
-
-  function switchMissionTab(tab, el) {
-    currentTab = tab;
-    document.querySelectorAll('.tab-chip').forEach(c => c.classList.remove('active'));
-    el.classList.add('active');
-    renderMissions();
-  }
-
   function renderMissions() {
     const list = document.getElementById('missionsList');
     list.innerHTML = '';
-    getMissions()[currentTab].forEach(m => {
+    const items = [
+      { id: 'm1', k: 'm_mine_50', cur: Math.min(50, state.taps), tgt: 50, rew: 1000 },
+      { id: 'm2', k: 'm_upg_1', cur: Math.min(1, state.upgradesCount), tgt: 1, rew: 1500 },
+      { id: 'm3', k: 'm_inv_2', cur: Math.min(2, state.friends), tgt: 2, rew: 2000 }
+    ];
+    items.forEach(m => {
       const done = !!state.claimed[m.id];
       const ready = m.cur >= m.tgt && !done;
-      const pct = Math.min(100, Math.round((m.cur / m.tgt) * 100));
-      let btn = `<button class="action-chip" onclick="openScreen('${m.scr}')">${t('goBtn')}</button>`;
-      if (ready) btn = `<button class="action-chip claim" onclick="claimMission('${m.id}', ${m.rew})">${t('claimBtn')}</button>`;
-      else if (done) btn = `<button class="action-chip done" disabled>✓ ${t('doneBtn')}</button>`;
-
       const row = document.createElement('div');
-      row.className = 'cyber-panel item-card';
+      row.className = 'panel-box card-row';
       row.innerHTML = `
-        <div class="item-icon">${done ? '✅' : '🎯'}</div>
-        <div class="item-body">
-          <div class="item-title">${t(m.k)} <span style="color:var(--gold); font-size:11.5px;">+${m.rew} NEB</span></div>
-          <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        <div>
+          <div style="font-weight:700; font-size:13.5px;">${t(m.k)}</div>
+          <div style="font-size:11.5px; color:var(--gold);">${m.cur} / ${m.tgt} • +${m.rew} NEB</div>
         </div>
-        ${btn}
+        <button class="action-btn ${done ? 'done' : (ready ? 'gold' : '')}" ${ready ? '' : 'disabled'} onclick="claimMission('${m.id}', ${m.rew})">
+          ${done ? '✓ ' + t('doneBtn') : t('claimBtn')}
+        </button>
       `;
       list.appendChild(row);
     });
@@ -1231,22 +907,22 @@
     list.innerHTML = '';
     for (let i = 1; i <= state.friends; i++) {
       const el = document.createElement('div');
-      el.className = 'cyber-panel item-card';
-      el.innerHTML = `<div class="item-icon">👨‍🚀</div><div class="item-body"><div class="item-title">Pilot_#${2000 + i}</div><div class="item-desc">+2,000 NEB</div></div>`;
+      el.className = 'panel-box card-row';
+      el.innerHTML = `<span>Pilot_#${2000 + i}</span><span style="color:var(--gold);">+2,000 NEB</span>`;
       list.appendChild(el);
     }
   }
 
   function openDailyModal() {
-    document.getElementById('modalBox').innerHTML = `
+    document.getElementById('modalCard').innerHTML = `
       <h3>${t('dailyTitle')}</h3>
       <div style="font-family:'Orbitron'; font-size:20px; color:var(--gold); margin:10px 0;">+1,000 NEB</div>
-      <button class="action-chip claim" style="width:100%; margin-bottom:8px;" ${state.dailyClaimed ? 'disabled' : ''} onclick="claimDaily()">
+      <button class="action-btn gold" style="width:100%; margin-bottom:8px;" ${state.dailyClaimed ? 'disabled' : ''} onclick="claimDaily()">
         ${state.dailyClaimed ? t('doneBtn') : t('claimBtn')}
       </button>
-      <button class="action-chip" style="width:100%; background:transparent;" onclick="closeModal()">${t('closeBtn')}</button>
+      <button class="action-btn" style="width:100%; background:transparent;" onclick="closeModal()">${t('closeBtn')}</button>
     `;
-    document.getElementById('modalWrap').classList.add('open');
+    document.getElementById('modalBackdrop').classList.add('open');
   }
 
   function claimDaily() {
@@ -1260,61 +936,60 @@
   }
 
   function openSettings() {
-    document.getElementById('modalBox').innerHTML = `
+    document.getElementById('modalCard').innerHTML = `
       <h3>${t('settingsTitle')}</h3>
       <div style="font-size:12px; color:var(--text-muted);">${t('langLabel')}</div>
-      <div class="lang-grid">
+      <div class="lang-row">
         <button class="lang-btn ${state.lang === 'ru' ? 'active' : ''}" onclick="setLanguage('ru')">🇷🇺 Русский</button>
         <button class="lang-btn ${state.lang === 'en' ? 'active' : ''}" onclick="setLanguage('en')">🇬🇧 English</button>
       </div>
-      <button class="action-chip" style="width:100%; margin-bottom:8px;" onclick="closeModal(); openWalletModal();">${t('walletSection')}</button>
-      <button class="action-chip" style="width:100%; background:transparent;" onclick="closeModal()">${t('closeBtn')}</button>
+      <button class="action-btn" style="width:100%; margin-bottom:8px;" onclick="closeModal(); openWalletModal();">${t('walletSection')}</button>
+      <button class="action-btn" style="width:100%; background:transparent;" onclick="closeModal()">${t('closeBtn')}</button>
     `;
-    document.getElementById('modalWrap').classList.add('open');
+    document.getElementById('modalBackdrop').classList.add('open');
   }
 
   function openWalletModal() {
-    document.getElementById('modalBox').innerHTML = `
+    document.getElementById('modalCard').innerHTML = `
       <h3>${t('walletSection')}</h3>
       <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
         ${walletAddr ? `${walletAddr.slice(0, 7)}...${walletAddr.slice(-5)}` : 'Tonkeeper / TON Connect'}
       </p>
       ${
         walletAddr
-          ? `<button class="action-chip" style="width:100%; margin-bottom:8px;" onclick="disconnectWallet()">${t('disconnectWallet')}</button>`
-          : `<button class="action-chip claim" style="width:100%; margin-bottom:8px;" onclick="connectTonkeeper()">${t('connectWallet')}</button>`
+          ? `<button class="action-btn" style="width:100%; margin-bottom:8px;" onclick="disconnectWallet()">${t('disconnectWallet')}</button>`
+          : `<button class="action-btn gold" style="width:100%; margin-bottom:8px;" onclick="connectTonkeeper()">${t('connectWallet')}</button>`
       }
-      <button class="action-chip" style="width:100%; background:transparent;" onclick="closeModal()">${t('closeBtn')}</button>
+      <button class="action-btn" style="width:100%; background:transparent;" onclick="closeModal()">${t('closeBtn')}</button>
     `;
-    document.getElementById('modalWrap').classList.add('open');
+    document.getElementById('modalBackdrop').classList.add('open');
   }
 
-  function closeModal() { document.getElementById('modalWrap').classList.remove('open'); }
+  function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
 
   function showToast(msg) {
     const el = document.getElementById('toast');
     el.textContent = msg;
     el.classList.add('show');
-    clearTimeout(window._t);
-    window._t = setTimeout(() => el.classList.remove('show'), 2100);
+    clearTimeout(window._toastT);
+    window._toastT = setTimeout(() => el.classList.remove('show'), 2100);
   }
 
   setInterval(() => {
     state.neb += state.incomeRate / 3600;
     if (state.energy < state.maxEnergy && Math.random() < 0.25) state.energy += 1;
-    updateExpeditionText();
+    updateExpBtn();
     renderAll();
   }, 1000);
 
   setInterval(saveState, 12000);
 
-  /* ================= ЛЁГКИЕ 3D-ЧАСТИЦЫ ПОВЕРХ ФОНОВОГО АРТА ================= */
+  // Лёгкие искры поверх сцены
   const fxCanvas = document.getElementById('fxCanvas');
   const appNode = document.getElementById('app');
   const fxScene = new THREE.Scene();
   const fxCam = new THREE.PerspectiveCamera(50, Math.max(1, appNode.clientWidth) / Math.max(1, appNode.clientHeight), 0.1, 50);
   fxCam.position.z = 6;
-
   const fxRenderer = new THREE.WebGLRenderer({ canvas: fxCanvas, alpha: true, antialias: true });
   fxRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
@@ -1327,18 +1002,18 @@
   }
   resizeFx();
 
-  const pCount = 90;
+  const pCount = 70;
   const pGeo = new THREE.BufferGeometry();
   const pPos = new Float32Array(pCount * 3);
   for (let i = 0; i < pCount * 3; i += 3) {
-    pPos[i] = (Math.random() - 0.5) * 7;
-    pPos[i + 1] = (Math.random() - 0.5) * 9;
+    pPos[i] = (Math.random() - 0.5) * 6;
+    pPos[i + 1] = (Math.random() - 0.5) * 8;
     pPos[i + 2] = (Math.random() - 0.5) * 2;
   }
   pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
   const sparks = new THREE.Points(
     pGeo,
-    new THREE.PointsMaterial({ color: 0x67f8ff, size: 0.08, transparent: true, opacity: 0.72 })
+    new THREE.PointsMaterial({ color: 0x67f8ff, size: 0.075, transparent: true, opacity: 0.65 })
   );
   fxScene.add(sparks);
 
@@ -1348,8 +1023,7 @@
   function loopFx() {
     requestAnimationFrame(loopFx);
     if (burstPower > 0) burstPower = Math.max(0, burstPower - 0.04);
-    sparks.rotation.y += 0.0012 + burstPower * 0.015;
-    sparks.position.y = Math.sin(Date.now() * 0.001) * 0.08;
+    sparks.rotation.y += 0.001 + burstPower * 0.015;
     fxRenderer.render(fxScene, fxCam);
   }
 
