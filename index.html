@@ -96,6 +96,7 @@
       padding: 4px 10px 4px 5px;
       flex: 1.15;
       min-width: 0;
+      cursor: pointer;
     }
 
     .avatar-ring {
@@ -840,7 +841,6 @@
         <div style="width:34px"></div>
       </div>
 
-      <!-- Заготовка множителей x8, x13, x20 под оплату Telegram Stars (логику инвойсов подключим позже) -->
       <div class="boost-row">
         <div class="cyber-box boost-card">
           <div class="boost-mult">x8</div>
@@ -1014,8 +1014,8 @@
   /* ================= КОНФИГУРАЦИЯ ИНТЕГРАЦИЙ ================= */
   // 1. Вставь сюда URL твоей Firebase Realtime Database (например: https://nebula-app-default-rtdb.firebaseio.com)
   const FIREBASE_DB_URL = "";
-  // 2. Вставь сюда ссылку на tonconnect-manifest.json на своём GitHub Pages / домене
-  const MANIFEST_URL = "https://raw.githubusercontent.com/ton-blockchain/demo-dapp-with-wallet/master/public/tonconnect-manifest.json";
+  // 2. Ссылка на tonconnect-manifest.json в репозитории -nebula-tma
+  const MANIFEST_URL = "https://malabrat327-cmd.github.io/-nebula-tma/tonconnect-manifest.json";
 
   /* ================= ЛОКАЛИЗАЦИЯ (RU / EN) ================= */
   // Юзернеймы, название проекта NEBULA и валюта NEB остаются без перевода
@@ -1276,7 +1276,6 @@
 
   /* ================= RICHADS РЕКЛАМНЫЙ БЛОК ================= */
   function showRichAdsReward(onReward, toastKey) {
-    // Вызов RichAds SDK при его наличии на странице
     if (typeof window.RichAdsShowRewarded === 'function') {
       window.RichAdsShowRewarded({
         onReward: () => {
@@ -1294,7 +1293,6 @@
       });
       return;
     }
-    // Fallback для тестирования без подключённого внешнего тега RichAds
     onReward();
     showToast(t(toastKey));
     updateHUD();
@@ -1327,7 +1325,6 @@
 
   /* ================= TELEGRAM STARS БУСТЫ (ПОДГОТОВКА НА ПОТОМ) ================= */
   function prepareStarsBoost(multTag) {
-    // Саму оплату бустов-множителей через Telegram Stars подключим позже
     showToast(`${multTag}: ${t('starsLater')}`);
   }
 
@@ -1571,7 +1568,7 @@
   function inviteFriend() {
     state.friends += 1;
     state.neb += 2000;
-    const url = `https://t.me/share/url?url=${encodeURIComponent('https://t.me/nebula_miner_bot')}&text=${encodeURIComponent('NEBULA')}`;
+    const url = `https://t.me/share/url?url=${encodeURIComponent('https://malabrat327-cmd.github.io/-nebula-tma/')}&text=${encodeURIComponent('NEBULA')}`;
     if (tg?.openTelegramLink) tg.openTelegramLink(url);
     showToast(t('inviteCopied'));
     updateHUD();
