@@ -304,32 +304,90 @@
     }
 
     .side-stack {
+      position: relative;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
       z-index: 6;
       pointer-events: auto;
     }
 
+    .side-action-wrap {
+      position: relative;
+      width: 54px;
+      height: 44px;
+    }
+
     .side-action {
       position: relative;
-      width: 102px;
-      padding: 5px 6px;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 5px;
-      cursor: pointer;
+      justify-content: center;
+      overflow: hidden;
+      clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px);
       transition: transform 0.14s ease;
     }
 
+    /* Бегущий неоновый импульс по рамке прозрачной кнопки */
+    .side-action::before {
+      content: '';
+      position: absolute;
+      inset: -140%;
+      background: conic-gradient(
+        from 0deg,
+        rgba(0, 229, 255, 0.16) 0deg,
+        rgba(0, 229, 255, 0.16) 245deg,
+        rgba(120, 250, 255, 0.95) 288deg,
+        #ffffff 305deg,
+        rgba(184, 41, 255, 0.92) 330deg,
+        rgba(0, 229, 255, 0.16) 360deg
+      );
+      animation: neonPulseOrbit 3.1s linear infinite;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Прозрачная середина кнопки */
+    .side-action::after {
+      content: '';
+      position: absolute;
+      inset: 1.5px;
+      background: rgba(6, 16, 38, 0.24);
+      backdrop-filter: blur(2px);
+      clip-path: polygon(8.5px 0, calc(100% - 8.5px) 0, 100% 8.5px, 100% calc(100% - 8.5px), calc(100% - 8.5px) 100%, 8.5px 100%, 0 calc(100% - 8.5px), 0 8.5px);
+      box-shadow: inset 0 0 10px rgba(0, 229, 255, 0.14);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .side-action svg {
+      position: relative;
+      z-index: 2;
+      color: #6df3ff;
+      filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.65));
+      transition: transform 0.14s ease, color 0.14s ease, filter 0.14s ease;
+    }
+
     .side-action:hover { transform: translateX(2px); }
+    .side-action:hover svg {
+      color: #ffffff;
+      filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.95));
+    }
     .side-action:active { transform: scale(0.95); }
-    .side-action span { font-size: 10.5px; font-weight: 700; line-height: 1.05; text-align: left; }
+    .side-action:active::after {
+      background: rgba(0, 229, 255, 0.18);
+    }
 
     .badge-alert {
       position: absolute;
-      top: 1px;
-      right: 5px;
+      top: -3px;
+      right: -3px;
       width: 14px;
       height: 14px;
       border-radius: 50%;
@@ -344,6 +402,7 @@
       justify-content: center;
       box-shadow: 0 0 8px rgba(255, 46, 85, 0.85), 0 0 2px #000;
       z-index: 5;
+      pointer-events: none;
     }
 
     .bottom-dock {
@@ -740,6 +799,7 @@
     .toast-note.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @keyframes spinSlow { to { transform: rotate(360deg); } }
+    @keyframes neonPulseOrbit { to { transform: rotate(360deg); } }
     @keyframes borderPulse {
       0%, 100% {
         border-color: rgba(0, 229, 255, 0.48);
@@ -871,51 +931,56 @@
 
       <div class="mine-center-space">
         <div class="side-stack">
-          <div class="anim-frame side-action" onclick="openDailyModal()">
+          <div class="side-action-wrap">
             <span class="badge-alert" id="dailyBadge">!</span>
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;">
-              <rect x="3.5" y="10" width="17" height="10.5" rx="2" fill="#2589ff" stroke="#8ef1ff" stroke-width="1.4"/>
-              <rect x="2.5" y="7" width="19" height="3.5" rx="1" fill="#38bdf8" stroke="#c4f8ff" stroke-width="1.2"/>
-              <path d="M12 7v13.5M12 7c-1.5-2.8-5.2-2.8-5.2-.5S10.2 7 12 7zm0 0c1.5-2.8 5.2-2.8 5.2-.5S13.8 7 12 7z" stroke="#ffe270" stroke-width="1.5"/>
-            </svg>
-            <span data-i18n="dailyRewards">Daily Rewards</span>
+            <button type="button" class="side-action" onclick="openDailyModal()" aria-label="Daily Rewards">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+                <rect x="3.5" y="10" width="17" height="10.5" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                <rect x="2.5" y="7" width="19" height="3.2" rx="1" stroke="currentColor" stroke-width="1.7"/>
+                <path d="M12 7v13.5M12 7c-1.4-2.6-4.8-2.6-4.8-.5S10.3 7 12 7zm0 0c1.4-2.6 4.8-2.6 4.8-.5S13.7 7 12 7z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </button>
           </div>
 
-          <div class="anim-frame side-action" onclick="openScreen('missions')">
+          <div class="side-action-wrap">
             <span class="badge-alert" id="missionsBadge">!</span>
-            <svg width="20" height="21" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;">
-              <rect x="4.5" y="4" width="15" height="17" rx="2" fill="rgba(18,76,196,0.4)" stroke="#7ce8ff" stroke-width="1.6"/>
-              <rect x="8.8" y="2" width="6.4" height="3.2" rx="1" fill="#38bdf8"/>
-              <path d="M8.2 11.2l2.2 2.2 4.8-4.8" stroke="#c4f8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M8.2 16.8h7.6" stroke="#7ce8ff" stroke-width="1.6" stroke-linecap="round"/>
-            </svg>
-            <span data-i18n="missions">Missions</span>
+            <button type="button" class="side-action" onclick="openScreen('missions')" aria-label="Missions">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+                <rect x="4.5" y="4.2" width="15" height="16.8" rx="2.2" stroke="currentColor" stroke-width="1.8"/>
+                <rect x="8.8" y="2.2" width="6.4" height="3" rx="1" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M8.3 11.4l2.1 2.1 4.7-4.7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8.3 16.8h7.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </button>
           </div>
 
-          <div class="anim-frame side-action" onclick="showToast(t('achToast'))">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;">
-              <polygon points="12,3 14.8,8.8 21.2,9.7 16.6,14.2 17.7,20.5 12,17.5 6.3,20.5 7.4,14.2 2.8,9.7 9.2,8.8" fill="#ffbe2e" stroke="#fff3b0" stroke-width="1.3"/>
-            </svg>
-            <span data-i18n="achievements">Achievements</span>
+          <div class="side-action-wrap">
+            <button type="button" class="side-action" onclick="showToast(t('achToast'))" aria-label="Achievements">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+                <polygon points="12,3.4 14.7,8.9 20.8,9.8 16.4,14.1 17.5,20.2 12,17.3 6.5,20.2 7.6,14.1 3.2,9.8 9.3,8.9" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+            </button>
           </div>
 
-          <div class="anim-frame side-action" onclick="openScreen('friends')">
-            <svg width="22" height="21" viewBox="0 0 26 24" fill="none" style="flex-shrink:0;">
-              <circle cx="9.5" cy="9" r="3.4" fill="#38bdf8" stroke="#c4f8ff" stroke-width="1.2"/>
-              <path d="M3.5 19c0-3 2.7-4.8 6-4.8s6 1.8 6 4.8" fill="#1d8bff" stroke="#8ef1ff" stroke-width="1.3" stroke-linecap="round"/>
-              <circle cx="17.5" cy="9.8" r="2.8" fill="#2589ff" stroke="#8ef1ff" stroke-width="1.1"/>
-              <path d="M15.8 18.8c.4-2.2 2.3-3.6 4.7-3.6 1.8 0 3.2.8 3.8 2.2" stroke="#7ce8ff" stroke-width="1.3" stroke-linecap="round"/>
-            </svg>
-            <span data-i18n="friends">Friends</span>
+          <div class="side-action-wrap">
+            <button type="button" class="side-action" onclick="openScreen('friends')" aria-label="Friends">
+              <svg width="22" height="21" viewBox="0 0 26 24" fill="none">
+                <circle cx="9.5" cy="9.2" r="3.2" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M3.8 19c0-2.9 2.5-4.6 5.7-4.6s5.7 1.7 5.7 4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="17.6" cy="9.9" r="2.6" stroke="currentColor" stroke-width="1.7"/>
+                <path d="M16 18.8c.4-2.1 2.2-3.4 4.4-3.4 1.6 0 2.9.7 3.5 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </button>
           </div>
 
-          <div class="anim-frame side-action" onclick="showToast(t('topToast'))">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;">
-              <path d="M7.5 4.5h9v4.5a4.5 4.5 0 0 1-9 0V4.5z" fill="#ffbe2e" stroke="#fff3b0" stroke-width="1.3"/>
-              <path d="M7.5 6.5H5a1.8 1.8 0 0 0 0 3.6h2.5M16.5 6.5H19a1.8 1.8 0 0 1 0 3.6h-2.5" stroke="#ffbe2e" stroke-width="1.5"/>
-              <path d="M12 13.5v3.8M8.8 19.5h6.4" stroke="#ffe270" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-            <span data-i18n="leaderboard">Leaderboard</span>
+          <div class="side-action-wrap">
+            <button type="button" class="side-action" onclick="showToast(t('topToast'))" aria-label="Leaderboard">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+                <path d="M7.5 4.5h9v4.5a4.5 4.5 0 0 1-9 0V4.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M7.5 6.5H5a1.8 1.8 0 0 0 0 3.6h2.5M16.5 6.5H19a1.8 1.8 0 0 1 0 3.6h-2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                <path d="M12 13.5v3.8M8.8 19.6h6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </button>
           </div>
         </div>
       </div>
@@ -1130,7 +1195,6 @@
 
   document.getElementById("app").style.setProperty("--bg-art", `url('${BG_ART_URL}')`);
 
-  // Юзернеймы, название проекта NEBULA и валюта NEB не переводятся
   const I18N = {
     ru: {
       cosmicEvent: "Космическое событие",
@@ -1626,8 +1690,6 @@
 
   setInterval(saveState, 12000);
 
-  // Анимация 2D: разноцветные падающие звёзды с затухающим неоновым следом,
-  // взрывы на планете с разными интервалами, перелив кристаллов и свечение кончиков
   const fxCanvas = document.getElementById('fxCanvas');
   const fxCtx = fxCanvas.getContext('2d');
   const appNode = document.getElementById('app');
@@ -1660,7 +1722,7 @@
 
   function spawnShootingStar() {
     const pal = STAR_PALETTE[Math.floor(Math.random() * STAR_PALETTE.length)];
-    const side = Math.floor(Math.random() * 4); // 0: верх, 1: лево, 2: право, 3: верх-диагональ
+    const side = Math.floor(Math.random() * 4);
     let x = 0;
     let y = 0;
     let angle = Math.PI * 0.35;
@@ -1696,12 +1758,10 @@
     });
   }
 
-  // Взрывы на задней планете (верхняя центральная область планеты) с неравномерными паузами
   const planetExplosions = [];
   let nextExplosionIn = 1400 + Math.random() * 2400;
 
   function scheduleNextExplosion() {
-    // Иногда быстро (~0.9–2.2 сек), иногда долго (~5.5–10.5 сек)
     if (Math.random() < 0.45) {
       nextExplosionIn = 900 + Math.random() * 1300;
     } else {
@@ -1738,7 +1798,6 @@
     scheduleNextExplosion();
   }
 
-  // Перелив фоновых кристаллов (лево, центр-низ, право) + точечное свечение на кончиках
   const crystalZones = [
     { nx: 0.14, ny: 0.46, w: 68, h: 78, phase: 0.2, tipGlow: true },
     { nx: 0.11, ny: 0.72, w: 76, h: 86, phase: 1.7, tipGlow: true },
@@ -1765,7 +1824,6 @@
 
     fxCtx.clearRect(0, 0, viewW, viewH);
 
-    // 1. Переливающиеся кристаллы и свечение на кончиках
     const tSec = now * 0.0014;
     crystalZones.forEach(z => {
       const x = viewW * z.nx;
@@ -1812,7 +1870,6 @@
       fxCtx.restore();
     });
 
-    // 2. Небольшие взрывы на задней планете с разными интервалами
     nextExplosionIn -= dt;
     if (nextExplosionIn <= 0) {
       spawnPlanetExplosion();
@@ -1857,7 +1914,6 @@
       }
     }
 
-    // 3. Падающие звёзды с разных сторон и постепенно исчезающий неоновый след
     nextStarIn -= dt * (1 + burstPower * 1.5);
     if (nextStarIn <= 0) {
       spawnShootingStar();
@@ -1873,7 +1929,6 @@
       s.y += s.vy;
       s.life -= s.decay;
 
-      // Постепенное затухание следа вместе с падением звезды
       for (let tIdx = 0; tIdx < s.trail.length; tIdx++) {
         const pt = s.trail[tIdx];
         const ratio = (tIdx + 1) / s.trail.length;
