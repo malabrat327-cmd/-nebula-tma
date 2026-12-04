@@ -318,6 +318,7 @@
       height: 44px;
     }
 
+    /* Полностью прозрачная кнопка с рамкой из одной тонкой полосы и бегущим импульсом по контуру */
     .side-action {
       position: relative;
       width: 100%;
@@ -329,44 +330,43 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
-      clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px);
       transition: transform 0.14s ease;
     }
 
-    /* Бегущий неоновый импульс по рамке прозрачной кнопки */
-    .side-action::before {
-      content: '';
+    .side-outline-svg {
       position: absolute;
-      inset: -140%;
-      background: conic-gradient(
-        from 0deg,
-        rgba(0, 229, 255, 0.16) 0deg,
-        rgba(0, 229, 255, 0.16) 245deg,
-        rgba(120, 250, 255, 0.95) 288deg,
-        #ffffff 305deg,
-        rgba(184, 41, 255, 0.92) 330deg,
-        rgba(0, 229, 255, 0.16) 360deg
-      );
-      animation: neonPulseOrbit 3.1s linear infinite;
-      z-index: 0;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
       pointer-events: none;
     }
 
-    /* Прозрачная середина кнопки */
-    .side-action::after {
-      content: '';
-      position: absolute;
-      inset: 1.5px;
-      background: rgba(6, 16, 38, 0.24);
-      backdrop-filter: blur(2px);
-      clip-path: polygon(8.5px 0, calc(100% - 8.5px) 0, 100% 8.5px, 100% calc(100% - 8.5px), calc(100% - 8.5px) 100%, 8.5px 100%, 0 calc(100% - 8.5px), 0 8.5px);
-      box-shadow: inset 0 0 10px rgba(0, 229, 255, 0.14);
-      z-index: 1;
-      pointer-events: none;
+    .side-outline-base {
+      fill: none;
+      stroke: rgba(0, 229, 255, 0.42);
+      stroke-width: 1.4;
+      vector-effect: non-scaling-stroke;
+      transition: stroke 0.14s ease;
     }
 
-    .side-action svg {
+    .side-outline-pulse {
+      fill: none;
+      stroke: #7cf8ff;
+      stroke-width: 2;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+      stroke-dasharray: 28 162;
+      animation: traceStripPulse 2.7s linear infinite;
+      filter: drop-shadow(0 0 5px #00e5ff) drop-shadow(0 0 9px rgba(184, 41, 255, 0.7));
+    }
+
+    .side-action-wrap:nth-child(2) .side-outline-pulse { animation-delay: -0.54s; }
+    .side-action-wrap:nth-child(3) .side-outline-pulse { animation-delay: -1.08s; }
+    .side-action-wrap:nth-child(4) .side-outline-pulse { animation-delay: -1.62s; }
+    .side-action-wrap:nth-child(5) .side-outline-pulse { animation-delay: -2.16s; }
+
+    .side-icon {
       position: relative;
       z-index: 2;
       color: #6df3ff;
@@ -375,14 +375,12 @@
     }
 
     .side-action:hover { transform: translateX(2px); }
-    .side-action:hover svg {
+    .side-action:hover .side-outline-base { stroke: rgba(124, 248, 255, 0.8); }
+    .side-action:hover .side-icon {
       color: #ffffff;
       filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.95));
     }
     .side-action:active { transform: scale(0.95); }
-    .side-action:active::after {
-      background: rgba(0, 229, 255, 0.18);
-    }
 
     .badge-alert {
       position: absolute;
@@ -799,7 +797,10 @@
     .toast-note.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @keyframes spinSlow { to { transform: rotate(360deg); } }
-    @keyframes neonPulseOrbit { to { transform: rotate(360deg); } }
+    @keyframes traceStripPulse {
+      0% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -190; }
+    }
     @keyframes borderPulse {
       0%, 100% {
         border-color: rgba(0, 229, 255, 0.48);
@@ -934,7 +935,11 @@
           <div class="side-action-wrap">
             <span class="badge-alert" id="dailyBadge">!</span>
             <button type="button" class="side-action" onclick="openDailyModal()" aria-label="Daily Rewards">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+              <svg class="side-outline-svg" viewBox="0 0 100 80" preserveAspectRatio="none">
+                <polygon class="side-outline-base" points="16,1 84,1 99,16 99,64 84,79 16,79 1,64 1,16"/>
+                <polygon class="side-outline-pulse" points="16,1 84,1 99,16 99,64 84,79 16,79 1,64 1,16" pathLength="190"/>
+              </svg>
+              <svg class="side-icon" width="21" height="21" viewBox="0 0 24 24" fill="none">
                 <rect x="3.5" y="10" width="17" height="10.5" rx="2" stroke="currentColor" stroke-width="1.8"/>
                 <rect x="2.5" y="7" width="19" height="3.2" rx="1" stroke="currentColor" stroke-width="1.7"/>
                 <path d="M12 7v13.5M12 7c-1.4-2.6-4.8-2.6-4.8-.5S10.3 7 12 7zm0 0c1.4-2.6 4.8-2.6 4.8-.5S13.7 7 12 7z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
@@ -945,7 +950,11 @@
           <div class="side-action-wrap">
             <span class="badge-alert" id="missionsBadge">!</span>
             <button type="button" class="side-action" onclick="openScreen('missions')" aria-label="Missions">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+              <svg class="side-outline-svg" viewBox="0 0 100 80" preserveAspectRatio="none">
+                <polygon class="side-outline-base" points="16,1 84,1 99,16 99,64 84,79 16,79 1,64 1,16"/>
+                <polygon class="side-outline-pulse" points="16,1 84,1 99,16 99,64 84,79 16,79 1,64 1,16" pathLength="190"/>
+              </svg>
+              <svg class="side-icon" width="21" height="21" viewBox="0 0 24 24" fill="none">
                 <rect x="4.5" y="4.2" width="15" height="16.8" rx="2.2" stroke="currentColor" stroke-width="1.8"/>
                 <rect x="8.8" y="2.2" width="6.4" height="3" rx="1" stroke="currentColor" stroke-width="1.6"/>
                 <path d="M8.3 11.4l2.1 2.1 4.7-4.7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
@@ -956,7 +965,11 @@
 
           <div class="side-action-wrap">
             <button type="button" class="side-action" onclick="showToast(t('achToast'))" aria-label="Achievements">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+              <svg class="side-outline-svg" viewBox="0 0 100 80" preserveAspectRatio="none">
+                <polygon class="side-outline-base" points="16,1 84,1 99,16 99,64 84,79 16,79 1,64 1,16"/>
+                <polygon class="side-outline-pulse" points="16,1 84,1 99,16 99,64 84,79 16,79 1,64 1,16" pathLength="190"/>
+              </svg>
+              <svg class="side-icon" width="21" height="21" viewBox="0 0 24 24" fill="none">
                 <polygon points="12,3.4 14.7,8.9 20.8,9.8 16.4,14.1 17.5,20.2 12,17.3 6.5,20.2 7.6,14.1 3.2,9.8 9.3,8.9" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
               </svg>
             </button>
@@ -964,7 +977,11 @@
 
           <div class="side-action-wrap">
             <button type="button" class="side-action" onclick="openScreen('friends')" aria-label="Friends">
-              <svg width="22" height="21" viewBox="0 0 26 24" fill="none">
+              <svg class="side-outline-svg" viewBox="0 0 100 80" preserveAspectRatio="none">
+                <polygon class="side-outline-base" points="16,1 84,1 99,16 99,64 84,79 16,79 1,64 1,16"/>
+                <polygon class="side-outline-pulse" points="16,1 84,1 99,16 99,64 84,79 16,79 1,64 1,16" pathLength="190"/>
+              </svg>
+              <svg class="side-icon" width="22" height="21" viewBox="0 0 26 24" fill="none">
                 <circle cx="9.5" cy="9.2" r="3.2" stroke="currentColor" stroke-width="1.8"/>
                 <path d="M3.8 19c0-2.9 2.5-4.6 5.7-4.6s5.7 1.7 5.7 4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
                 <circle cx="17.6" cy="9.9" r="2.6" stroke="currentColor" stroke-width="1.7"/>
@@ -975,7 +992,11 @@
 
           <div class="side-action-wrap">
             <button type="button" class="side-action" onclick="showToast(t('topToast'))" aria-label="Leaderboard">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+              <svg class="side-outline-svg" viewBox="0 0 100 80" preserveAspectRatio="none">
+                <polygon class="side-outline-base" points="16,1 84,1 99,16 99,64 84,79 16,79 1,64 1,16"/>
+                <polygon class="side-outline-pulse" points="16,1 84,1 99,16 99,64 84,79 16,79 1,64 1,16" pathLength="190"/>
+              </svg>
+              <svg class="side-icon" width="21" height="21" viewBox="0 0 24 24" fill="none">
                 <path d="M7.5 4.5h9v4.5a4.5 4.5 0 0 1-9 0V4.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
                 <path d="M7.5 6.5H5a1.8 1.8 0 0 0 0 3.6h2.5M16.5 6.5H19a1.8 1.8 0 0 1 0 3.6h-2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
                 <path d="M12 13.5v3.8M8.8 19.6h6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
